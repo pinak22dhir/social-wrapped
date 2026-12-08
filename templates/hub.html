@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Wrapped</title>
+<script src="__CHART_SRC__"></script>
+<style>
+  :root { --bg:#0b0b12; --card:#151522; --muted:#9a9ab0; --text:#f4f4f8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family: -apple-system, "Segoe UI", Inter, Roboto, sans-serif; background:var(--bg); color:var(--text); }
+  a { color:inherit; text-decoration:none; }
+  main { max-width:1200px; margin:0 auto; padding:32px; }
+  .hero { text-align:center; padding:56px 20px 40px; position:relative; }
+  .hero::before { content:""; position:absolute; inset:0; background:radial-gradient(60% 60% at 30% 30%, #962fbf55, transparent), radial-gradient(50% 60% at 75% 40%, #0a66c255, transparent), radial-gradient(40% 50% at 55% 80%, #ff450044, transparent); filter:blur(30px); z-index:-1; }
+  .hero h1 { font-size:clamp(40px, 7vw, 84px); font-weight:900; letter-spacing:-3px; line-height:1; }
+  .hero h1 span { background:linear-gradient(90deg,#feda75,#fa7e1e,#d62976,#962fbf,#0a66c2,#ff4500); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero p { color:var(--muted); font-size:18px; margin-top:14px; }
+  .totals { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin-top:32px; }
+  .kpi { background:var(--card); border:1px solid #222234; border-radius:18px; padding:18px; text-align:center; }
+  .kpi b { display:block; font-size:34px; letter-spacing:-1px; margin-top:4px; }
+  .kpi span { color:var(--muted); font-size:13px; }
+  h2 { font-size:28px; margin:48px 0 18px; letter-spacing:-.5px; }
+  h2 small { display:block; font-size:14px; color:var(--muted); font-weight:400; margin-top:4px; }
+  .platforms { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; }
+  .pcard { border-radius:24px; padding:22px; position:relative; overflow:hidden; transition:transform .2s, box-shadow .2s; box-shadow:0 20px 50px rgba(0,0,0,.4); display:flex; flex-direction:column; gap:14px; min-height:300px; }
+  .pcard:hover { transform:translateY(-4px); box-shadow:0 30px 70px rgba(0,0,0,.55); }
+  .pcard h3 { font-size:30px; font-weight:900; letter-spacing:-1px; }
+  .pcard .nums { display:flex; gap:22px; }
+  .pcard .nums b { display:block; font-size:24px; }
+  .pcard .nums span { font-size:12px; opacity:.8; }
+  .acct { display:flex; align-items:center; gap:10px; background:rgba(0,0,0,.22); border-radius:14px; padding:10px; }
+  .acct img { width:40px; height:40px; border-radius:50%; object-fit:cover; background:#fff; }
+  .acct div { flex:1; min-width:0; }
+  .acct b { display:block; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .acct small { font-size:12px; opacity:.85; }
+  .cta { margin-top:auto; font-weight:800; font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:18px; }
+  .panel { background:var(--card); border:1px solid #222234; border-radius:18px; padding:20px; min-width:0; }
+  .panel.wide { grid-column:1/-1; }
+  .panel h4 { font-size:15px; margin-bottom:14px; color:#dcdcf0; }
+  .box { position:relative; height:290px; }
+  .insights { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .insight { background:linear-gradient(160deg,#1b1b2c,#141420); border:1px solid #2a2a40; border-radius:16px; padding:16px; }
+  .insight span { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:1px; }
+  .insight b { display:block; font-size:22px; margin:6px 0 4px; }
+  .insight p { font-size:13px; color:#c4c4d8; }
+  .gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; }
+  .gpost { background:#0f0f19; border:1px solid #222234; border-radius:16px; overflow:hidden; display:flex; flex-direction:column; }
+  .gpost img, .gpost .txt { width:100%; aspect-ratio:1; object-fit:cover; background:#222; }
+  .gpost .txt { padding:14px; font-size:14px; line-height:1.35; font-weight:600; overflow:hidden; }
+  .gpost .meta { padding:10px 12px; font-size:12px; color:var(--muted); }
+  .gpost .meta b { color:var(--text); }
+  .tag { display:inline-block; font-size:11px; font-weight:800; padding:3px 8px; border-radius:999px; color:#fff; margin-bottom:6px; }
+  footer { text-align:center; color:var(--muted); font-size:12px; padding:40px; }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero"><h1>Your <span id="yr"></span><br><span>Social Wrapped</span></h1><p id="sub"></p></section>
+  <div class="totals" id="totals"></div>
+  <h2>Pick a platform<small>Each one has its own story slides, dashboard and insights.</small></h2>
+  <div class="platforms" id="platforms"></div>
+  <h2>Cross-platform insights</h2>
+  <div class="insights" id="insights"></div>
+  <div class="grid" style="margin-top:18px">
+    <div class="panel wide"><h4>Posts per month, by platform</h4><div class="box"><canvas id="cMonthly"></canvas></div></div>
+    <div class="panel"><h4>Where you posted</h4><div class="box"><canvas id="cShare"></canvas></div></div>
+    <div class="panel"><h4>Avg engagement per post, by platform</h4><div class="box"><canvas id="cEng"></canvas></div></div>
+  </div>
+  <h2>Hall of fame<small>The best post for each account this year.</small></h2>
+  <div class="gallery" id="gallery"></div>
+</main>
+<footer>Generated <span id="gen"></span> from public data via Apify and the Hashnode API.</footer>
+<script>
+const D = /*__DATA__*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => { n = +n || 0; const a = Math.abs(n);
+  return a >= 1e9 ? (n/1e9).toFixed(1)+"B" : a >= 1e6 ? (n/1e6).toFixed(1)+"M" : a >= 1e4 ? (n/1e3).toFixed(1)+"K" : Math.round(n).toLocaleString(); };
+const handle = u => u.includes("/") ? u : "@" + u;
+const PLACEHOLDER = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#2a2a40"/><circle cx="50" cy="40" r="17" fill="#9a9ab0"/><rect x="22" y="64" width="56" height="30" rx="15" fill="#9a9ab0"/></svg>');
+document.addEventListener("error", e => { const t = e.target; if (t.tagName === "IMG" && t.src !== PLACEHOLDER) t.src = PLACEHOLDER; }, true);
+Chart.defaults.color = "#9a9ab0"; Chart.defaults.borderColor = "#222234"; Chart.defaults.maintainAspectRatio = false;
+Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+
+const P = D.platforms, active = P.filter(p => p.posts);
+const sum = k => P.reduce((a, p) => a + p[k], 0);
+const accounts = P.flatMap(p => p.accounts.map(a => ({ ...a, platform:p })));
+const grad = p => `linear-gradient(150deg,${p.colors[0]},${p.colors[1]} 60%,${p.colors[2]})`;
+
+$("#yr").textContent = D.year;
+$("#gen").textContent = D.generatedAt;
+$("#sub").textContent = `${accounts.length} account${accounts.length > 1 ? "s" : ""} across ${P.length} platform${P.length > 1 ? "s" : ""}. Here's how ${D.year} went.`;
+$("#totals").innerHTML = [["Platforms", P.length], ["Posts", fmt(sum("posts"))], ["Total engagements", fmt(sum("engagement"))], ["Comments", fmt(sum("comments"))]]
+  .concat(sum("views") ? [["Views / plays", fmt(sum("views"))]] : []).map(k => `<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b></div>`).join("");
+
+$("#platforms").innerHTML = P.map(p => `<a class="pcard" href="${p.name}/index.html" style="background:${grad(p)}">
+  <h3>${esc(p.label)}</h3>
+  <div class="nums"><div><b>${fmt(p.posts)}</b><span>posts</span></div><div><b>${fmt(p.likes)}</b><span>${esc(p.likesWord)}</span></div><div><b>${fmt(p.comments)}</b><span>comments</span></div></div>
+  ${p.accounts.map(a => `<div class="acct"><img src="${esc(a.pic || PLACEHOLDER)}" alt=""><div><b>${esc(handle(a.username))}</b><small>${a.empty ? "No posts this year" : esc(a.persona) + " &middot; " + a.posts + " posts"}</small></div></div>`).join("")}
+  <div class="cta">Open ${esc(p.label)} Wrapped &rarr;</div></a>`).join("");
+
+if (active.length) {
+  const by = k => active.reduce((b, p) => p[k] > b[k] ? p : b);
+  const avgEng = p => p.posts ? p.engagement / p.posts : 0;
+  const bestAvg = active.reduce((b, p) => avgEng(p) > avgEng(b) ? p : b);
+  const peakMonth = [...Array(12).keys()].reduce((b, i) => sum0(i) > sum0(b) ? i : b, 0);
+  function sum0(i) { return active.reduce((a, p) => a + p.monthly[i], 0); }
+  const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const top = accounts.filter(a => a.top).reduce((b, a) => !b || a.top.engagement > b.top.engagement ? a : b, null);
+  const rated = accounts.filter(a => a.engagementRate);
+  const loyal = rated.length ? rated.reduce((b, a) => a.engagementRate > b.engagementRate ? a : b) : null;
+  const personas = [...new Set(accounts.map(a => a.persona).filter(Boolean))];
+  const ins = [
+    ["Home base", by("posts").label, `Most posts: ${by("posts").posts} this year.`],
+    ["Loudest stage", by("engagement").label, `${fmt(by("engagement").engagement)} total engagements.`],
+    ["Hardest-hitting posts", bestAvg.label, `${fmt(avgEng(bestAvg))} avg engagements per post.`],
+    ["Peak month", months[peakMonth], `${sum0(peakMonth)} posts across all platforms.`],
+  ];
+  if (top) ins.push(["Post of the year", `${top.platform.label}: ${fmt(top.top.engagement)}`, `By ${esc(handle(top.username))}: "${esc((top.top.title || top.top.caption).slice(0, 70))}"`]);
+  if (loyal) ins.push(["Most engaged audience", handle(loyal.username), `${loyal.engagementRate}% engagement rate on ${loyal.platform.label}.`]);
+  if (personas.length) ins.push(["Persona collection", personas.length + (personas.length > 1 ? " personas" : " persona"), personas.slice(0, 4).join(", ")]);
+  $("#insights").innerHTML = ins.map(i => `<div class="insight"><span>${i[0]}</span><b>${esc(i[1])}</b><p>${i[2]}</p></div>`).join("");
+
+  new Chart($("#cMonthly"), { type:"bar", data:{ labels:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+    datasets: active.map(p => ({ label:p.label, data:p.monthly, backgroundColor:p.colors[0], borderRadius:4 })) },
+    options:{ scales:{ x:{ stacked:true }, y:{ stacked:true, beginAtZero:true } } } });
+  new Chart($("#cShare"), { type:"doughnut", data:{ labels:active.map(p => p.label), datasets:[{ data:active.map(p => p.posts), backgroundColor:active.map(p => p.colors[0]), borderWidth:0 }] }, options:{ cutout:"60%" } });
+  new Chart($("#cEng"), { type:"bar", data:{ labels:active.map(p => p.label), datasets:[{ data:active.map(avgEng), backgroundColor:active.map(p => p.colors[0]), borderRadius:8 }] },
+    options:{ plugins:{legend:{display:false}}, scales:{ y:{ type:"logarithmic", ticks:{ callback:fmt } } } } });
+}
+
+$("#gallery").innerHTML = accounts.filter(a => a.top).map(a => `<a class="gpost" href="${esc(a.top.url)}" target="_blank" rel="noopener">
+  ${a.top.image ? `<img src="${esc(a.top.image)}" alt="" loading="lazy">` : `<div class="txt" style="background:${grad(a.platform)}">${esc(a.top.title || a.top.caption)}</div>`}
+  <div class="meta"><span class="tag" style="background:${a.platform.colors[0]}">${esc(a.platform.label)}</span><br><b>${esc(handle(a.username))}</b> &middot; ${fmt(a.top.engagement)} engagements<br>${esc(a.top.date)}</div></a>`).join("");
+</script>
+</body>
+</html>

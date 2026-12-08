@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>Wrapped</title>
+<script src="__CHART_SRC__"></script>
+<style>
+  :root { --bg:#0b0b12; --card:#151522; --muted:#9a9ab0; --text:#f4f4f8; --c1:#962fbf; --c2:#d62976; --c3:#fa7e1e; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family: -apple-system, "Segoe UI", Inter, Roboto, sans-serif; background:var(--bg); color:var(--text); }
+  a { color:inherit; }
+  header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; padding:16px 32px; border-bottom:1px solid #222234; position:sticky; top:0; background:rgba(11,11,18,.92); backdrop-filter:blur(8px); z-index:10; }
+  .logo { font-weight:800; font-size:22px; letter-spacing:-.5px; text-decoration:none; }
+  .logo span { background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .nav { display:flex; gap:6px; flex-wrap:wrap; }
+  .nav a { font-size:13px; padding:6px 12px; border-radius:999px; text-decoration:none; border:1px solid #2a2a40; color:var(--muted); }
+  .nav a.active { color:#fff; border-color:transparent; }
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; padding:16px 32px 0; max-width:1200px; margin:0 auto; }
+  .tab { display:flex; align-items:center; gap:8px; padding:6px 14px 6px 6px; border-radius:999px; background:var(--card); border:1px solid #2a2a40; cursor:pointer; color:var(--text); font-size:14px; }
+  .tab img { width:28px; height:28px; border-radius:50%; object-fit:cover; }
+  .tab.active { border-color:var(--c2); box-shadow:0 0 0 2px color-mix(in srgb, var(--c2) 40%, transparent); }
+  main { max-width:1200px; margin:0 auto; padding:16px 32px 32px; }
+  h2.section { font-size:28px; margin:40px 0 18px; letter-spacing:-.5px; }
+  h2.section small { display:block; font-size:14px; color:var(--muted); font-weight:400; margin-top:4px; }
+
+  .stage { display:flex; justify-content:center; align-items:center; gap:24px; }
+  .story { position:relative; width:min(380px, 92vw); aspect-ratio:9/16; border-radius:28px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.6); user-select:none; cursor:pointer; color:#fff; }
+  .bars { position:absolute; top:12px; left:12px; right:12px; display:flex; gap:4px; z-index:3; }
+  .bar { flex:1; height:3px; background:rgba(255,255,255,.3); border-radius:3px; overflow:hidden; }
+  .bar i { display:block; height:100%; width:0; background:#fff; }
+  .bar.done i { width:100%; }
+  .bar.now i { animation:fill var(--dur) linear forwards; }
+  .story.paused .bar.now i { animation-play-state:paused; }
+  @keyframes fill { to { width:100%; } }
+  .slide { position:absolute; inset:0; padding:56px 28px 32px; display:flex; flex-direction:column; justify-content:center; text-align:center; gap:14px; animation:pop .5s ease; }
+  @keyframes pop { from { opacity:0; transform:scale(.96); } to { opacity:1; transform:none; } }
+  .slide h1 { font-size:42px; line-height:1.04; letter-spacing:-1.5px; font-weight:900; }
+  .slide h3 { font-size:15px; text-transform:uppercase; letter-spacing:2px; opacity:.85; font-weight:700; }
+  .slide .big { font-size:68px; font-weight:900; letter-spacing:-3px; line-height:1; }
+  .slide p { font-size:17px; line-height:1.4; opacity:.92; }
+  .slide .avatar { width:120px; height:120px; border-radius:50%; object-fit:cover; margin:0 auto; border:4px solid #fff; background:#fff; }
+  .slide .postimg { width:100%; aspect-ratio:1; object-fit:cover; border-radius:18px; box-shadow:0 12px 30px rgba(0,0,0,.35); }
+  .slide .textcard { width:100%; aspect-ratio:1; border-radius:18px; background:rgba(0,0,0,.25); padding:22px; display:flex; align-items:center; font-size:20px; font-weight:700; line-height:1.3; text-align:left; overflow:hidden; }
+  .slide ol { text-align:left; list-style:none; display:flex; flex-direction:column; gap:10px; counter-reset:n; }
+  .slide ol li { counter-increment:n; display:flex; justify-content:space-between; gap:10px; font-size:18px; font-weight:700; background:rgba(0,0,0,.18); padding:10px 14px; border-radius:12px; }
+  .slide ol li::before { content:counter(n); opacity:.6; margin-right:10px; }
+  .slide ol li span:first-child { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+  .chip { padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.18); font-size:13px; font-weight:700; }
+  .g1 { background:linear-gradient(160deg,var(--c1),var(--c2) 60%,var(--c3)); }
+  .g2 { background:linear-gradient(160deg,var(--c2),#111 120%); }
+  .g3 { background:linear-gradient(160deg,var(--c3),var(--c1)); }
+  .g4 { background:linear-gradient(160deg,#0f9b8e,#1d4ed8); }
+  .g5 { background:linear-gradient(160deg,#111,color-mix(in srgb, var(--c1) 55%, #000)); }
+  .g6 { background:linear-gradient(160deg,var(--c1),#4f5bd5); }
+  .g7 { background:linear-gradient(160deg,#16a34a,#065f46); }
+  .navbtn { width:44px; height:44px; border-radius:50%; border:1px solid #2a2a40; background:var(--card); color:var(--text); font-size:20px; cursor:pointer; }
+
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; }
+  .kpi { background:var(--card); border:1px solid #222234; border-radius:18px; padding:18px; }
+  .kpi b { display:block; font-size:26px; letter-spacing:-1px; margin-top:6px; }
+  .kpi span { color:var(--muted); font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:18px; margin-top:18px; }
+  .panel { background:var(--card); border:1px solid #222234; border-radius:18px; padding:20px; min-width:0; }
+  .panel h4 { font-size:15px; margin-bottom:14px; color:#dcdcf0; }
+  .panel.wide { grid-column:1/-1; }
+  .panel .box { position:relative; height:280px; }
+  .heat { display:grid; grid-template-columns:40px repeat(24,1fr); gap:3px; font-size:10px; color:var(--muted); }
+  .heat div { aspect-ratio:1; border-radius:3px; }
+  .heat .lbl { aspect-ratio:auto; display:flex; align-items:center; }
+  .posts { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:14px; }
+  .post { background:#0f0f19; border-radius:14px; overflow:hidden; text-decoration:none; border:1px solid #222234; transition:transform .2s; display:flex; flex-direction:column; }
+  .post:hover { transform:translateY(-3px); }
+  .post img, .post .txt { width:100%; aspect-ratio:1; object-fit:cover; display:block; background:#222; }
+  .post .txt { padding:14px; font-size:13px; line-height:1.35; color:#dcdcf0; overflow:hidden; background:linear-gradient(160deg,color-mix(in srgb, var(--c1) 35%, #111),#111); }
+  .post div.meta { padding:10px; font-size:12px; color:var(--muted); }
+  .post div.meta b { color:var(--text); font-size:14px; }
+  .insights { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .insight { background:linear-gradient(160deg,#1b1b2c,#141420); border:1px solid #2a2a40; border-radius:16px; padding:16px; }
+  .insight span { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:1px; }
+  .insight b { display:block; font-size:20px; margin:6px 0 4px; }
+  .insight p { font-size:13px; color:#c4c4d8; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { padding:10px; text-align:left; border-bottom:1px solid #222234; }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; }
+  td img { width:30px; height:30px; border-radius:50%; vertical-align:middle; margin-right:8px; object-fit:cover; }
+  footer { text-align:center; color:var(--muted); font-size:12px; padding:40px; }
+  .empty { padding:60px; text-align:center; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html" id="logo"></a>
+  <nav class="nav" id="nav"></nav>
+</header>
+<div class="tabs" id="tabs"></div>
+<main>
+  <h2 class="section">Your Story<small>Tap the right side for next, left side for back, hold to pause. Arrow keys work too.</small></h2>
+  <div class="stage">
+    <button class="navbtn" id="prev">&lsaquo;</button>
+    <div class="story" id="story"><div class="bars" id="bars"></div><div id="slideHost"></div></div>
+    <button class="navbtn" id="next">&rsaquo;</button>
+  </div>
+  <div id="dash"></div>
+  <div id="compare"></div>
+</main>
+<footer>Generated <span id="gen"></span> from public data. <a href="index.html">Back to all platforms</a></footer>
+
+<script>
+const D = /*__DATA__*/null;
+const M = D.meta, SLIDE_MS = 6000;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => { n = +n || 0; const a = Math.abs(n);
+  return a >= 1e9 ? (n/1e9).toFixed(1)+"B" : a >= 1e6 ? (n/1e6).toFixed(1)+"M" : a >= 1e4 ? (n/1e3).toFixed(1)+"K" : Math.round(n).toLocaleString(); };
+const pct = (a, b) => b ? Math.round((a / b - 1) * 100) : 0;
+const signed = v => (v >= 0 ? "+" : "") + v + "%";
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const handle = u => u.includes("/") ? u : "@" + u;
+const PLACEHOLDER = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${M.colors[0]}"/><stop offset="1" stop-color="${M.colors[2]}"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/><circle cx="50" cy="40" r="17" fill="#fff" opacity=".85"/><rect x="22" y="64" width="56" height="30" rx="15" fill="#fff" opacity=".85"/></svg>`);
+document.addEventListener("error", e => { const t = e.target; if (t.tagName === "IMG" && t.src !== PLACEHOLDER) t.src = PLACEHOLDER; }, true);
+let idx = 0, slides = [], timer = null, charts = [];
+
+const [C1, C2, C3] = M.colors;
+const PALETTE = [C1, C2, C3, "#4f5bd5", "#feda75", "#16a34a", "#e11d48", "#0ea5e9"];
+M.colors.forEach((c, i) => document.documentElement.style.setProperty("--c" + (i + 1), c));
+Chart.defaults.color = "#9a9ab0";
+Chart.defaults.borderColor = "#222234";
+Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+Chart.defaults.maintainAspectRatio = false;
+
+const img = (x, cls) => x.image ? `<img class="${cls}" src="${esc(x.image)}" alt="">` : `<div class="${cls === "postimg" ? "textcard" : "txt"}">${esc(x.caption)}</div>`;
+
+function slidesFor(p) {
+  const pr = p.profile, u = esc(handle(p.username));
+  const S = [{ bg:"g1", html:`<img class="avatar" src="${esc(pr.pic || PLACEHOLDER)}" alt=""><h3>${u}</h3><h1>Your ${D.year}<br>${esc(M.label)} Wrapped</h1>${pr.followers ? `<p>${fmt(pr.followers)} ${esc(M.followers)} came along for the ride.</p>` : `<p>Let's look back at your year.</p>`}` }];
+  if (p.empty) return S.concat([{ bg:"g5", html:`<h1>Quiet year</h1><p>No public posts found for ${D.year}. Sometimes the best content is living offline.</p>` }]);
+  const t = p.totals;
+  S.push({ bg:"g2", html:`<h3>This year you posted</h3><div class="big">${t.posts}</div><p>times. That's one post every <b>${t.everyNDays}</b> days, or about <b>${t.postsPerWeek}</b> a week.</p><p>You showed up on <b>${p.streak.activeDays}</b> different days.</p>` });
+  S.push({ bg:"g6", html:`<h3>Your audience gave you</h3><div class="big">${fmt(t.likes)}</div><p>${esc(M.likes)}</p><p><b>${fmt(t.comments)}</b> ${esc(M.comments)}${M.shares && t.shares ? ` and <b>${fmt(t.shares)}</b> ${esc(M.shares)}` : ""}.</p>${t.stadiums >= 1 ? `<p>That's like <b>${t.stadiums}</b> sold-out stadiums cheering.</p>` : ""}` });
+  if (t.views) S.push({ bg:"g4", html:`<h3>Your ${esc(M.views)}</h3><div class="big">${fmt(t.views)}</div>${t.watchHours ? `<p>roughly <b>${fmt(t.watchHours)}</b> hours of watch time.</p>` : ""}${t.readerHours ? `<p>Readers spent about <b>${fmt(t.readerHours)}</b> hours with your words.</p>` : ""}` });
+  const top = p.topPosts[0];
+  S.push({ bg:"g3", html:`<h3>Post of the year</h3>${img(top, "postimg")}<h1 style="font-size:32px">${fmt(top.engagement)} engagements</h1><p>${esc(top.date)} &middot; ${esc(top.type)}</p>${p.viralFactor > 1 ? `<p>That's <b>${p.viralFactor}x</b> your typical post.</p>` : ""}` });
+  S.push({ bg:"g5", html:`<h3>Your creator persona</h3><h1>${esc(p.persona.title)}</h1><p>${esc(p.persona.desc)}</p><div class="chips">${p.badges.map(b => `<span class="chip">${esc(b)}</span>`).join("")}</div>` });
+  if (p.reactions.length > 1) { const tot = p.reactions.reduce((a, r) => a + r.count, 0);
+    S.push({ bg:"g1", html:`<h3>How people reacted</h3><ol>${p.reactions.slice(0, 6).map(r => `<li><span>${esc(r.name)}</span><span>${(r.count / tot * 100).toFixed(1)}%</span></li>`).join("")}</ol><p>Beyond plain likes, your top vibe was <b>${esc((p.reactions.find(r => r.name !== "Like") || p.reactions[0]).name)}</b>.</p>` }); }
+  if (t.avgRatio !== null && t.avgRatio !== undefined) S.push({ bg:"g7", html:`<h3>Approval rating</h3><div class="big">${t.avgRatio}%</div><p>of votes on your posts were upvotes, on average.</p>` });
+  S.push({ bg:"g7", html:`<h3>Your golden hour</h3><h1>${esc(p.best.day)}s<br>at ${esc(p.best.hour)}</h1><p>Posts on ${esc(p.best.day)} averaged <b>${fmt(p.best.dayEng)}</b> engagements. Posts at ${esc(p.best.hour)} averaged <b>${fmt(p.best.hourEng)}</b>.</p>` });
+  const bf = p.bestFormat;
+  S.push({ bg:"g2", html:`<h3>Your winning format</h3><h1>${esc(bf.name)}</h1><p>averaged <b>${fmt(bf.avgEngagement)}</b> engagements each.</p><ol>${p.formats.slice(0, 5).map(f => `<li><span>${esc(f.name)}</span><span>${Math.round(f.share * 100)}%</span></li>`).join("")}</ol>` });
+  if (p.hashtags.length) S.push({ bg:"g6", html:`<h3>Your top ${esc(M.tags)}</h3><ol>${p.hashtags.slice(0, 5).map(h => `<li><span>${M.tags === "hashtags" ? "#" : ""}${esc(h.tag)}</span><span>${h.count}x</span></li>`).join("")}</ol>` });
+  if (p.groups.length && pr.groupLabel) S.push({ bg:"g3", html:`<h3>${esc(pr.groupLabel)}</h3><ol>${p.groups.slice(0, 5).map(g => `<li><span>${esc(g.name)}</span><span>${g.count}x</span></li>`).join("")}</ol>` });
+  const partners = p.collabs.partners.length ? p.collabs.partners : p.mentions;
+  if (partners.length) {
+    const lift = p.collabs.posts ? pct(p.collabs.avgEngagement, p.collabs.soloAvgEngagement) : null;
+    S.push({ bg:"g4", html:`<h3>Your collab squad</h3><ol>${partners.slice(0, 5).map(m => `<li><span>${esc(handle(m.user))}</span><span>${m.count}x</span></li>`).join("")}</ol>${lift !== null ? `<p>${p.collabs.posts} collab posts, which got <b>${Math.abs(lift)}% ${lift >= 0 ? "more" : "less"}</b> engagement than solo posts.</p>` : ""}` });
+  }
+  if (t.readMinutes) S.push({ bg:"g6", html:`<h3>You published</h3><div class="big">${fmt(t.readMinutes)}</div><p>minutes of reading this year, about <b>${t.avgReadMinutes}</b> minutes per post.</p>` });
+  S.push({ bg:"g3", html:`<h3>Consistency check</h3><div class="big">${p.streak.longest}</div><p>day${p.streak.longest > 1 ? "s" : ""} in a row was your longest posting streak.</p><p>Longest break: <b>${p.streak.longestGapDays}</b> days.</p><p>Busiest month: <b>${esc(p.busiestMonth.name)}</b> (${p.busiestMonth.count} posts)</p>` });
+  S.push({ bg:"g1", html:`<h3>Writing style</h3><h1>${esc(p.captions.verdict)}</h1><p>Your average post was <b>${p.captions.avgLength}</b> characters.</p>${p.emojis.length ? `<p style="font-size:34px">${p.emojis.slice(0, 5).map(e => esc(e.emoji)).join(" ")}</p><p>your most-used emojis</p>` : ""}` });
+  S.push({ bg:"g5", html:`<img class="avatar" src="${esc(pr.pic || PLACEHOLDER)}" alt=""><h3>${u} &middot; ${D.year}</h3><ol><li><span>Posts</span><span>${t.posts}</span></li><li><span>${esc(cap(M.likes))}</span><span>${fmt(t.likes)}</span></li><li><span>Best format</span><span>${esc(bf.name)}</span></li><li><span>Golden hour</span><span>${esc(p.best.hour)}</span></li><li><span>Persona</span><span>${esc(p.persona.title.replace("The ", ""))}</span></li></ol><p>Scroll down for the full dashboard.</p>` });
+  return S;
+}
+
+function show(i) {
+  idx = Math.max(0, Math.min(i, slides.length - 1));
+  const s = slides[idx];
+  $("#story").className = "story " + s.bg;
+  $("#slideHost").innerHTML = `<div class="slide">${s.html}</div>`;
+  $("#bars").innerHTML = slides.map((_, j) => `<div class="bar ${j < idx ? "done" : j === idx ? "now" : ""}"><i></i></div>`).join("");
+  $("#story").style.setProperty("--dur", SLIDE_MS + "ms");
+  clearTimeout(timer);
+  if (idx < slides.length - 1) timer = setTimeout(() => show(idx + 1), SLIDE_MS);
+}
+
+function chart(id, cfg) { const el = document.getElementById(id); if (el) charts.push(new Chart(el, cfg)); }
+const hbar = (labels, data, color, label) => ({ type:"bar", data:{ labels, datasets:[{ label, data, backgroundColor:color, borderRadius:6 }] }, options:{ indexAxis:"y", plugins:{legend:{display:false}}, scales:{ x:{ ticks:{callback:fmt} } } } });
+const panel = (title, id, cls = "") => `<div class="panel ${cls}"><h4>${title}</h4><div class="box"><canvas id="${id}"></canvas></div></div>`;
+
+function renderDash(p) {
+  charts.forEach(c => c.destroy()); charts = [];
+  if (p.empty) { $("#dash").innerHTML = `<h2 class="section">Dashboard</h2><div class="empty">No ${D.year} posts to analyze for ${esc(handle(p.username))}.</div>`; return; }
+  const t = p.totals, f = p.profile.followers;
+  const kpis = [["Posts in " + D.year, t.posts], ["Total " + M.likes, fmt(t.likes)], ["Total " + M.comments, fmt(t.comments)]]
+    .concat(M.shares ? [["Total " + M.shares, fmt(t.shares)]] : [], t.views ? [["Total " + M.views, fmt(t.views)]] : [],
+      [["Avg engagement / post", fmt(t.avgEngagement)]], f ? [["Engagement rate", t.engagementRate + "%"], [cap(M.followers), fmt(f)]] : [],
+      t.avgRatio != null ? [["Avg upvote ratio", t.avgRatio + "%"]] : [], t.readMinutes ? [["Minutes of reading", fmt(t.readMinutes)]] : []);
+  const wk = p.weekdayVsWeekend, c = p.captions, collabLift = pct(p.collabs.avgEngagement, p.collabs.soloAvgEngagement);
+  const ins = [
+    ["Viral factor", p.viralFactor + "x", "Your best post vs. your median post."],
+    ["Weekend effect", signed(pct(wk.weekend, wk.weekday)), `Weekend posts avg ${fmt(wk.weekend)} vs weekday ${fmt(wk.weekday)}.`],
+    ["Post length", c.verdict, `Long posts: ${fmt(c.longAvgEng)} avg, short: ${fmt(c.shortAvgEng)} avg (${signed(pct(c.longAvgEng, c.shortAvgEng))}).`],
+    ["Best month", p.bestMonth.name, `Highest avg engagement per post: ${fmt(p.bestMonth.avgEngagement)}.`],
+    ["Golden hour", `${p.best.day} ${p.best.hour}`, "Best average engagement by day & hour."],
+  ];
+  if (p.collabs.posts) ins.push(["Collab lift", signed(collabLift), `${p.collabs.posts} collab posts vs ${t.posts - p.collabs.posts} solo.`]);
+  if (p.conversationStarter) ins.push(["Conversation starter", fmt(p.conversationStarter.comments) + " " + M.comments, `Highest ${M.comments}-to-${M.likes} ratio: "${esc(p.conversationStarter.caption.slice(0, 60))}"`]);
+  if (p.topViewed) ins.push(["Most viewed", fmt(p.topViewed.views) + " " + M.views, `"${esc(p.topViewed.caption.slice(0, 60))}"`]);
+  if (p.reactions.length > 1) { const r = p.reactions.find(x => x.name !== "Like"); if (r) ins.push(["Signature reaction", r.name, `${fmt(r.count)} times, your most common reaction after Like.`]); }
+  const maxHeat = Math.max(1, ...p.heatmap.flat());
+  const heat = p.days.map((d, i) => `<div class="lbl">${d}</div>` + p.heatmap[i].map((v, h) =>
+    `<div title="${d} ${h}:00 - ${v} posts" style="background:${v ? `color-mix(in srgb, ${C2} ${Math.round(25 + 75 * v / maxHeat)}%, #1d1d2c)` : "#1d1d2c"}"></div>`).join("")).join("");
+  const hours = [...Array(24).keys()].map(h => h % 6 === 0 ? `<div class="lbl" style="grid-column:${h + 2}">${h}</div>` : "").join("");
+
+  $("#dash").innerHTML = `
+    <h2 class="section">Dashboard<small><a href="${esc(p.profile.url)}" target="_blank" rel="noopener">${esc(handle(p.username))}</a> &middot; ${esc(p.profile.fullName)} ${p.profile.category ? "&middot; " + esc(p.profile.category) : ""}</small></h2>
+    <div class="kpis">${kpis.map(k => `<div class="kpi"><span>${esc(k[0])}</span><b>${k[1]}</b></div>`).join("")}</div>
+    <h2 class="section" style="font-size:20px">Cool insights</h2>
+    <div class="insights">${ins.map(i => `<div class="insight"><span>${i[0]}</span><b>${esc(i[1])}</b><p>${i[2]}</p></div>`).join("")}</div>
+    <div class="grid">
+      ${panel("Monthly posts & avg engagement", "cMonthly", "wide")}
+      ${panel("Content mix", "cFormats")}
+      ${panel("Avg engagement by format", "cFormatEng")}
+      ${p.reactions.length > 1 ? panel("Reaction mix", "cReactions") : ""}
+      ${p.groups.length && p.profile.groupLabel ? panel(esc(p.profile.groupLabel), "cGroups") : ""}
+      <div class="panel wide"><h4>When you post (day x hour)</h4><div class="heat">${heat}<div></div>${hours}</div></div>
+      <div class="panel wide"><h4>Avg engagement by hour of day</h4><div class="box" style="height:220px"><canvas id="cHourly"></canvas></div></div>
+      ${p.hashtags.length ? panel(`Top ${esc(M.tags)} (avg engagement)`, "cTags") : ""}
+      ${p.mentions.length ? panel("Most mentioned", "cMentions") : ""}
+      <div class="panel wide"><h4>Top posts of ${D.year}</h4><div class="posts">${p.topPosts.map(x => `
+        <a class="post" href="${esc(x.url)}" target="_blank" rel="noopener">${img(x, "")}
+        <div class="meta"><b>${fmt(x.likes)}</b> ${esc(M.likes)} &middot; ${fmt(x.comments)} ${esc(M.comments)}<br>${esc(x.type)} &middot; ${esc(x.date)}</div></a>`).join("")}</div></div>
+    </div>`;
+
+  chart("cMonthly", { data: { labels: p.monthly.labels, datasets: [
+    { type:"bar", label:"Posts", data:p.monthly.posts, backgroundColor:C1, borderRadius:6, yAxisID:"y" },
+    { type:"line", label:"Avg engagement", data:p.monthly.avgEngagement, borderColor:C3, backgroundColor:C3, tension:.35, yAxisID:"y1" }] },
+    options: { scales: { y:{ beginAtZero:true, title:{display:true,text:"Posts"} }, y1:{ position:"right", beginAtZero:true, grid:{drawOnChartArea:false}, ticks:{callback:fmt} } } } });
+  chart("cFormats", { type:"doughnut", data:{ labels:p.formats.map(f => f.name), datasets:[{ data:p.formats.map(f => f.count), backgroundColor:PALETTE, borderWidth:0 }] }, options:{ cutout:"62%" } });
+  chart("cFormatEng", { type:"bar", data:{ labels:p.formats.map(f => f.name), datasets:[{ label:"Avg engagement", data:p.formats.map(f => f.avgEngagement), backgroundColor:PALETTE, borderRadius:8 }] }, options:{ plugins:{legend:{display:false}}, scales:{ y:{ ticks:{callback:fmt} } } } });
+  chart("cReactions", { type:"doughnut", data:{ labels:p.reactions.map(r => r.name), datasets:[{ data:p.reactions.map(r => r.count), backgroundColor:PALETTE, borderWidth:0 }] }, options:{ cutout:"55%" } });
+  chart("cGroups", hbar(p.groups.map(g => g.name), p.groups.map(g => g.count), C3, "Posts"));
+  chart("cHourly", { type:"bar", data:{ labels:[...Array(24).keys()].map(h => h + ":00"), datasets:[{ label:"Avg engagement", data:p.hourly, backgroundColor:C2, borderRadius:4 }] }, options:{ plugins:{legend:{display:false}}, scales:{ y:{ ticks:{callback:fmt} } } } });
+  chart("cTags", hbar(p.hashtags.map(h => (M.tags === "hashtags" ? "#" : "") + h.tag), p.hashtags.map(h => h.avgEngagement), C1, "Avg engagement"));
+  chart("cMentions", hbar(p.mentions.map(m => handle(m.user)), p.mentions.map(m => m.count), C3, "Mentions"));
+}
+
+function renderCompare() {
+  if (D.profiles.length < 2) return;
+  const L = D.leaderboard, rate = L.some(r => r.followers);
+  $("#compare").innerHTML = `<h2 class="section">Leaderboard<small>Ranked by ${rate ? "engagement rate (avg engagement per post / " + esc(M.followers) + ")" : "avg engagement per post"}</small></h2>
+    <div class="grid"><div class="panel wide"><table><tr><th>#</th><th>Account</th>${rate ? `<th>${esc(cap(M.followers))}</th>` : ""}<th>${D.year} posts</th><th>Avg engagement</th>${rate ? "<th>Eng. rate</th>" : ""}<th>Persona</th></tr>
+    ${L.map((r, i) => `<tr><td>${i + 1}</td><td><img src="${esc(r.pic || PLACEHOLDER)}" alt="">${esc(handle(r.username))}</td>${rate ? `<td>${fmt(r.followers)}</td>` : ""}<td>${r.posts}</td><td>${fmt(r.avgEngagement)}</td>${rate ? `<td>${r.engagementRate}%</td>` : ""}<td>${esc(r.persona)}</td></tr>`).join("")}</table></div>
+    ${panel(rate ? "Engagement rate" : "Avg engagement", "cCmpRate")}${panel("Posts in " + D.year, "cCmpPosts")}</div>`;
+  const labels = L.map(r => handle(r.username));
+  new Chart($("#cCmpRate"), { type:"bar", data:{ labels, datasets:[{ data:L.map(r => rate ? r.engagementRate : r.avgEngagement), backgroundColor:C2, borderRadius:6 }] }, options:{ plugins:{legend:{display:false}} } });
+  new Chart($("#cCmpPosts"), { type:"bar", data:{ labels, datasets:[{ data:L.map(r => r.posts), backgroundColor:C1, borderRadius:6 }] }, options:{ plugins:{legend:{display:false}} } });
+}
+
+function select(i) {
+  document.querySelectorAll(".tab").forEach((t, j) => t.classList.toggle("active", j === i));
+  slides = slidesFor(D.profiles[i]);
+  show(0);
+  renderDash(D.profiles[i]);
+}
+
+document.title = `${M.label} Wrapped ${D.year}`;
+$("#logo").innerHTML = `${esc(M.label)} <span>Wrapped ${D.year}</span>`;
+$("#nav").innerHTML = `<a href="index.html">All</a>` + D.nav.map(n => `<a href="${n.name}/index.html" class="${n.name === D.platform ? "active" : ""}" style="${n.name === D.platform ? `background:linear-gradient(90deg,${n.colors[0]},${n.colors[2]})` : ""}">${esc(n.label)}</a>`).join("");
+$("#gen").textContent = D.generatedAt;
+$("#tabs").innerHTML = D.profiles.map((p, i) => `<button class="tab" data-i="${i}"><img src="${esc(p.profile.pic || PLACEHOLDER)}" alt="">${esc(handle(p.username))}</button>`).join("");
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => select(+t.dataset.i));
+
+const story = $("#story");
+let holdT, held = false;
+story.addEventListener("pointerdown", () => { held = false; holdT = setTimeout(() => { held = true; clearTimeout(timer); story.classList.add("paused"); }, 250); });
+story.addEventListener("pointerup", e => {
+  clearTimeout(holdT); story.classList.remove("paused");
+  if (held) { const bar = document.querySelector(".bar.now i"); const left = bar ? SLIDE_MS * (1 - bar.offsetWidth / bar.parentElement.offsetWidth) : SLIDE_MS;
+    if (idx < slides.length - 1) timer = setTimeout(() => show(idx + 1), left); return; }
+  const r = story.getBoundingClientRect();
+  show(e.clientX - r.left < r.width / 3 ? idx - 1 : idx + 1);
+});
+$("#prev").onclick = () => show(idx - 1);
+$("#next").onclick = () => show(idx + 1);
+document.addEventListener("keydown", e => { if (e.key === "ArrowRight") show(idx + 1); if (e.key === "ArrowLeft") show(idx - 1); });
+
+renderCompare();
+select(0);
+</script>
+</body>
+</html>

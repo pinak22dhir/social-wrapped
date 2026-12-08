@@ -1,0 +1,11 @@
+{
+  "year": 2026,
+  "timezone_offset_hours": 0,
+  "platforms": {
+    "instagram": {"accounts": ["nasa"], "max_posts": 400, "data_detail_level": "basicData"},
+    "linkedin": {"accounts": ["satyanadella"], "max_posts": 150},
+    "facebook": {"accounts": ["NASA"], "max_posts": 150},
+    "reddit": {"accounts": ["r/dataisbeautiful"], "max_posts": 150, "sort": "top"},
+    "hashnode": {"accounts": ["sandeep"], "max_posts": 300}
+  }
+}
