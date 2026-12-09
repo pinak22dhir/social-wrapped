@@ -250,7 +250,7 @@ const px = u => !u ? PLACEHOLDER : u.startsWith("http") ? "/img?u=" + encodeURIC
 document.addEventListener("error", e => { const t = e.target; if (t.tagName === "IMG" && t.src !== PLACEHOLDER) t.src = PLACEHOLDER; }, true);
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const DAYNAMES = { Mon:"Monday", Tue:"Tuesday", Wed:"Wednesday", Thu:"Thursday", Fri:"Friday", Sat:"Saturday", Sun:"Sunday" };
-const ICON = { instagram:"IG", twitter:"X", snapchat:"SC", linkedin:"in", facebook:"f", reddit:"r/", hashnode:"#" };
+const ICON = { instagram:"IG", twitter:"X", snapchat:"SC", linkedin:"in", facebook:"f", reddit:"r/", hashnode:"#", github:"GH" };
 const FUN = ["Counting every like...", "Finding your golden hour...", "Ranking your posts...", "Measuring the hype...", "Asking the algorithm nicely...", "Picking your persona...", "Polishing the confetti..."];
 
 let PLATS = [], selected = "instagram", W = null, charts = [], pollT = null, funT = null;
@@ -265,7 +265,7 @@ async function init() {
   $("#plats").innerHTML = PLATS.map(p => `<button type="button" class="plat" data-id="${p.id}" style="background:linear-gradient(140deg,${p.colors[0]},${p.colors[1]} 60%,${p.colors[2]});color:${light(p.colors[0]) ? "#111" : "#fff"}"><i>${ICON[p.id] || p.label[0]}</i>${esc(p.label)}</button>`).join("");
   document.querySelectorAll(".plat").forEach(b => b.onclick = () => pick(b.dataset.id));
   const y = new Date().getFullYear();
-  $("#year").innerHTML = [y, y - 1, y - 2].map(v => `<option value="${v}">${v}${v === y ? " (this year)" : ""}</option>`).join("");
+  $("#year").innerHTML = [y, y - 1, y - 2].map(v => v === y ? `<option value="${v}">${v} (this year)</option>` : `<option value="${v}" disabled>${v} (disabled)</option>`).join("");
   pick(selected);
   loadRecent();
   const m = location.hash.match(/^#\/(\w+)\/([^/]+)\/(\d{4})$/);
@@ -375,6 +375,12 @@ function quizzes(w) {
       if (t.readMinutes) add("How many minutes of reading did you publish?", numOptions(t.readMinutes), `<b>${fmt(t.readMinutes)}</b> minutes. That's ${(t.readMinutes / 60).toFixed(1)} hours of content.`);
       if (t.views) add("How many views did your articles get?", numOptions(t.views), `<b>${fmt(t.views)}</b> views.`);
       if (w.hashtags.length >= 3) add("Which tag did you use most?", poolOptions(w.hashtags[0].tag, w.hashtags.slice(1, 6).map(h => h.tag)), `<b>${esc(w.hashtags[0].tag)}</b>, ${w.hashtags[0].count} times.`);
+    },
+    github: () => {
+      const x = w.extra || {};
+      if (x.commits) add("How many commits did you make this year?", numOptions(x.commits), `<b>${fmt(x.commits)}</b> commits.`);
+      if (x.longestStreak) add("What was your longest contribution streak?", numOptions(x.longestStreak), `<b>${x.longestStreak}</b> days in a row.`);
+      if (w.groups.length >= 3) add("Which repo did you work on most?", poolOptions(w.groups[0].name, w.groups.slice(1, 6).map(g => g.name)), `<b>${esc(w.groups[0].name)}</b>, ${w.groups[0].count} PRs, issues and repos.`);
     },
   };
   (P[w.platform] || (() => {}))();
@@ -586,6 +592,13 @@ function renderResults() {
   if (w.topViewed) ins.push(["Most viewed", fmt(w.topViewed.views) + " " + M.views, `"${esc(w.topViewed.caption.slice(0, 60))}"`]);
   if (w.extra && w.extra.retweetsMade) ins.push(["Reposts you made", fmt(w.extra.retweetsMade), "Times you amplified someone else."]);
   if (w.extra && w.extra.highlights) ins.push(["Story highlights", fmt(w.extra.highlights.length), "Public highlights on your profile."]);
+  if (w.extra && w.extra.contributions != null) {
+    const x = w.extra;
+    ins.push(["Contributions", fmt(x.contributions), `${fmt(x.commits)} commits, ${fmt(x.pullRequests)} PRs, ${fmt(x.issues)} issues, ${fmt(x.reviews)} reviews.`],
+      ["Longest streak", x.longestStreak + " days", `Active on ${x.activeDays} days this year.`]);
+    if (x.busiestDay && x.busiestDay.count) ins.push(["Busiest day", x.busiestDay.date, `${fmt(x.busiestDay.count)} contributions in one day.`]);
+    if (x.topCommitRepos && x.topCommitRepos.length) ins.push(["Most commits", x.topCommitRepos[0].name, `${fmt(x.topCommitRepos[0].commits)} commits.`]);
+  }
   const maxHeat = Math.max(1, ...w.heatmap.flat()), C2 = M.colors[1];
   const heat = w.days.map((d, i) => `<div class="lbl">${d}</div>` + w.heatmap[i].map((v, h) => `<div title="${d} ${h}:00 - ${v} posts" style="background:${v ? `color-mix(in srgb, ${C2} ${Math.round(25 + 75 * v / maxHeat)}%, #1d1d2c)` : "#1d1d2c"}"></div>`).join("")).join("");
   const hours = [...Array(24).keys()].map(h => h % 6 === 0 ? `<div class="lbl" style="grid-column:${h + 2}">${h}</div>` : "").join("");

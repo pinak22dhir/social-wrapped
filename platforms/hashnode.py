@@ -1,9 +1,9 @@
-"""Hashnode via its free public GraphQL API (no Apify credits needed)."""
+"""Hashnode via its free public GraphQL API."""
 import json
 import time
 import urllib.request
 
-from apify import report
+from scraper import report
 from platforms.common import num, iso, post, profile, url_parts
 
 META = {

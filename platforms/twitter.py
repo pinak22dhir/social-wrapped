@@ -1,4 +1,4 @@
-import apify
+import scraper
 from platforms.common import num, iso, post, profile, url_parts
 
 META = {
@@ -17,19 +17,19 @@ FALLBACK = "apidojo~tweet-scraper"
 
 
 def fetch(accounts, pcfg, year):
-    # On Apify's Free plan: kaitoeasyapi returns up to 50 tweets but its shared queue is sometimes full;
+    # On the scraper's free plan: kaitoeasyapi returns up to 50 tweets but its shared queue is sometimes full;
     # apidojo/tweet-scraper always runs but returns only 10. Try the first, fall back to the second.
     window = "since:%d-01-01_00:00:00_UTC until:%d-01-01_00:00:00_UTC" % (year, year + 1)
     tweets = []
     for a in accounts:
-        items, = apify.run_many([(ACTOR, {"twitterContent": "from:%s %s" % (key(a), window),
+        items, = scraper.run_many([(ACTOR, {"twitterContent": "from:%s %s" % (key(a), window),
                                           "maxItems": pcfg.get("max_posts", 3000), "queryType": "Latest"})])
-        if not items and "at capacity" in apify.last_run_log():
-            apify.report("X free-plan queue is busy, retrying with the backup scraper (max 10 tweets)...")
-            items, = apify.run_many([(FALLBACK, {"twitterHandles": [key(a)], "maxItems": pcfg.get("max_posts", 3000),
+        if not items and "at capacity" in scraper.last_run_log():
+            scraper.report("X free-plan queue is busy, retrying with the backup scraper (max 10 tweets)...")
+            items, = scraper.run_many([(FALLBACK, {"twitterHandles": [key(a)], "maxItems": pcfg.get("max_posts", 3000),
                                                  "sort": "Latest", "start": "%d-01-01" % year, "end": "%d-01-01" % (year + 1)})])
             if not items:
-                raise RuntimeError("X's free-plan queue on Apify is full right now. Try again in a few minutes.")
+                raise RuntimeError("X's free-plan scraper queue is full right now. Try again in a few minutes.")
         tweets += items
     return {"posts": tweets}
 

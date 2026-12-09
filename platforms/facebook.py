@@ -1,4 +1,4 @@
-import apify
+import scraper
 from platforms.common import num, iso, post, profile, url_parts
 
 META = {
@@ -20,7 +20,7 @@ def page_url(k):
 
 def fetch(accounts, pcfg, year):
     urls = [{"url": page_url(key(a))} for a in accounts]
-    pages, posts = apify.run_many([
+    pages, posts = scraper.run_many([
         ("apify~facebook-pages-scraper", {"startUrls": urls}),
         ("apify~facebook-posts-scraper", {"startUrls": urls, "resultsLimit": pcfg.get("max_posts", 300),
                                           "onlyPostsNewerThan": "%d-01-01" % year, "onlyPostsOlderThan": "%d-01-01" % (year + 1)}),

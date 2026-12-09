@@ -1,4 +1,4 @@
-"""Snapchat via the public profile page's schema.org data (free, no Apify).
+"""Snapchat via the public profile page's schema.org data (free).
 
 Snapchat only exposes the most recent ~12 Spotlight videos and story highlights publicly,
 so a Snapchat wrap covers those plus the subscriber count.
@@ -7,7 +7,7 @@ import json
 import re
 import urllib.request
 
-from apify import report
+from scraper import report
 from platforms.common import num, iso, post, profile, url_parts
 
 META = {

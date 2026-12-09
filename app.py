@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 import analyze
-import apify
+import scraper
 from platforms import COST, HINTS, PLATFORMS
 
 ROOT = Path(__file__).resolve().parent
@@ -27,8 +27,8 @@ VENDOR = ROOT / "data" / "vendor"
 CHART_JS = "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
 IMG_HOSTS = ("cdninstagram.com", "fbcdn.net", "licdn.com", "redd.it", "redditmedia.com", "redditstatic.com",
-             "hashnode.com", "twimg.com", "sc-cdn.net", "snapchat.com")
-MAX_POSTS = 3000  # safety cap per wrap so a huge account can't run up a big Apify bill
+             "hashnode.com", "twimg.com", "sc-cdn.net", "snapchat.com", "githubusercontent.com", "githubassets.com")
+MAX_POSTS = 3000  # safety cap per wrap so a huge account can't run up a big scraping bill
 JOBS = {}
 LOCK = threading.Lock()
 
@@ -50,7 +50,7 @@ def build_wrap(platform, username, year):
     pcfg = dict((cfg.get("platforms") or {}).get(platform) or {})
     pcfg["max_posts"] = cfg.get("max_posts_per_wrap", MAX_POSTS)
     raw = mod.fetch([username], pcfg, year)
-    apify.report("Crunching the numbers...")
+    scraper.report("Crunching the numbers...")
     data = mod.extract(raw, [username])[key]
     prof = data["profile"]
     if not data["posts"] and not (prof.get("followers") or prof.get("pic")):
@@ -70,7 +70,7 @@ def build_wrap(platform, username, year):
 
 def run_job(job_id, platform, username, year):
     job = JOBS[job_id]
-    apify.set_reporter(lambda m: job["log"].append(m))
+    scraper.set_reporter(lambda m: job["log"].append(m))
     try:
         job["status"] = "running"
         job["result"] = build_wrap(platform, username, year)
@@ -175,8 +175,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(400, {"error": "bad request"})
         if platform not in PLATFORMS or not username or not re.fullmatch(r"[\w@./:\-]{1,120}", username):
             return self.send(400, {"error": "Pick a platform and enter a valid username."})
-        if not 2006 <= year <= datetime.utcnow().year:
-            return self.send(400, {"error": "Pick a year between 2006 and now."})
+        if year != datetime.utcnow().year:
+            return self.send(400, {"error": "Only %d wraps are available right now." % datetime.utcnow().year})
         self.send(200, start_job(platform, username, year, bool(body.get("refresh"))))
 
 
@@ -185,7 +185,7 @@ def main():
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--host", default="127.0.0.1")
     args = ap.parse_args()
-    apify.load_env()
+    scraper.load_env()
     print("Social Wrapped running at http://%s:%d" % (args.host, args.port))
     ThreadingHTTPServer((args.host, args.port), Handler).serve_forever()
 

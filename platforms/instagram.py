@@ -1,4 +1,4 @@
-import apify
+import scraper
 from platforms.common import num, iso, post, profile, url_parts
 
 META = {
@@ -14,7 +14,7 @@ def key(account):
 
 def fetch(accounts, pcfg, year):
     users = [key(a) for a in accounts]
-    profiles, posts = apify.run_many([
+    profiles, posts = scraper.run_many([
         ("apify~instagram-profile-scraper", {"usernames": users}),
         ("apify~instagram-post-scraper", {
             "username": users, "resultsLimit": pcfg.get("max_posts", 400),

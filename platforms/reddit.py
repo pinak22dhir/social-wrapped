@@ -1,4 +1,4 @@
-import apify
+import scraper
 from platforms.common import num, iso, post, profile, url_parts
 
 META = {
@@ -22,7 +22,7 @@ def url(k):
 def fetch(accounts, pcfg, year):
     keys = [key(a) for a in accounts]
     sort = "new" if all(k.startswith("u/") for k in keys) else pcfg.get("sort", "top")
-    posts, = apify.run_many([("automation-lab~reddit-scraper", {
+    posts, = scraper.run_many([("automation-lab~reddit-scraper", {
         "urls": [url(k) for k in keys], "sort": sort, "timeFilter": "year",
         "maxPostsPerSource": pcfg.get("max_posts", 300), "includeComments": False,
         "postedAfter": "%d-01-01" % year, "postedBefore": "%d-01-01" % (year + 1),

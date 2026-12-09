@@ -1,4 +1,4 @@
-"""Minimal Apify REST client (stdlib only)."""
+"""Minimal REST client for the hosted scraper API (stdlib only)."""
 import json
 import os
 import sys
@@ -37,9 +37,9 @@ def load_env():
 
 def token():
     load_env()
-    tok = os.environ.get("APIFY_TOKEN")
+    tok = os.environ.get("SCRAPER_TOKEN")
     if not tok:
-        sys.exit("APIFY_TOKEN missing. Put it in .env (see .env.example).")
+        sys.exit("SCRAPER_TOKEN missing. Put it in .env (see .env.example).")
     return tok
 
 
@@ -54,7 +54,7 @@ def api(method, path, body=None):
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.loads(r.read().decode())
     except urllib.error.HTTPError as e:
-        raise RuntimeError("Apify API error %s on %s: %s" % (e.code, path, e.read().decode()[:500]))
+        raise RuntimeError("Scraper API error %s on %s: %s" % (e.code, path, e.read().decode()[:500]))
 
 
 def start(actor, payload):

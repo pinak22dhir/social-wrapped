@@ -1,4 +1,4 @@
-import apify
+import scraper
 from platforms.common import num, iso, post, profile, url_parts
 
 META = {
@@ -29,7 +29,7 @@ def fetch(accounts, pcfg, year):
     })]
     if people:
         jobs.append(("harvestapi~linkedin-profile-scraper", {"queries": people, "profileScraperMode": "Profile details no email ($4 per 1k)"}))
-    res = apify.run_many(jobs)
+    res = scraper.run_many(jobs)
     return {"posts": res[0], "profiles": res[1] if people else []}
 
 
