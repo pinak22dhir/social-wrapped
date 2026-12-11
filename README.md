@@ -1,7 +1,7 @@
 # Social Wrapped
 
 A Spotify-Wrapped-style recap for public social media accounts. Type a username (or paste a profile link),
-pick a year, and get an animated story with quizzes about your own stats, a shareable image card and a charts dashboard.
+and get an animated story of this year, a shareable image card and a charts dashboard.
 
 Platforms: Instagram, X, Snapchat, LinkedIn, Facebook, Reddit (users and subreddits), Hashnode, GitHub.
 
@@ -17,6 +17,18 @@ python3 app.py              # http://127.0.0.1:8000  (use --port to change)
 
 Never commit `.env`. It is git-ignored.
 
+## Deploy (Railway or Render)
+
+The server reads `PORT` (and binds `0.0.0.0` when it is set), and `DATA_DIR` for saved wraps and the image cache.
+Point `DATA_DIR` at a persistent volume, otherwise saved wraps are lost on every redeploy.
+
+- **Railway**: create a project from this repo (`railway.json` sets the start command), add a volume mounted at
+  `/data`, and set the variables `DATA_DIR=/data`, `SCRAPER_TOKEN`, `GITHUB_TOKEN`.
+- **Render**: create a Blueprint from this repo (`render.yaml`, Starter plan with a 1 GB disk at `/var/data`),
+  then fill in `SCRAPER_TOKEN` and `GITHUB_TOKEN` in the dashboard.
+
+A public deploy lets anyone start paid scraper runs on your token, so watch your scraper usage.
+
 ## How data is fetched
 
 | Platform | Source | Notes |
@@ -31,7 +43,7 @@ Never commit `.env`. It is git-ignored.
 | GitHub | Official GraphQL API (free, needs `GITHUB_TOKEN`) | "Posts" are the year's PRs, issues and new repos; commits, reviews and streaks come from the contribution calendar |
 
 Each wrap fetches all public posts from the chosen year, capped at 3,000 (`max_posts_per_wrap` in `config.json`).
-Finished wraps are cached in `data/cache/`, so reopening one is free. "Refresh data" re-fetches.
+Finished wraps are cached in `data/cache/`, so reopening one is free. Saved wraps are always reused; delete the cache file to re-fetch.
 Private or non-existent profiles return a clear error instead of an empty wrap.
 
 ## Files
@@ -39,5 +51,5 @@ Private or non-existent profiles return a clear error instead of an empty wrap.
 - `app.py`: local web server, background jobs with live progress, cache, image proxy
 - `platforms/`: one module per platform, each turning its source data into a shared post/profile schema
 - `analyze.py`: insights (totals, golden hour, formats, reactions, streaks, personas, ...)
-- `templates/app.html`: the web app (story player, quizzes, confetti, share card, dashboard)
+- `templates/app.html`: the web app (story player, confetti, share card, dashboard)
 - `run.py` / `build.py`: older batch mode that renders static pages for the accounts in `config.json`

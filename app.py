@@ -6,6 +6,7 @@
 import argparse
 import hashlib
 import json
+import os
 import re
 import threading
 import traceback
@@ -18,12 +19,13 @@ from urllib.parse import parse_qs, urlparse
 
 import analyze
 import scraper
-from platforms import COST, HINTS, PLATFORMS
+from platforms import HINTS, PLATFORMS
 
 ROOT = Path(__file__).resolve().parent
-CACHE = ROOT / "data" / "cache"
-IMG_CACHE = ROOT / "data" / "imgcache"
-VENDOR = ROOT / "data" / "vendor"
+DATA = Path(os.environ.get("DATA_DIR") or ROOT / "data")
+CACHE = DATA / "cache"
+IMG_CACHE = DATA / "imgcache"
+VENDOR = DATA / "vendor"
 CHART_JS = "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
 IMG_HOSTS = ("cdninstagram.com", "fbcdn.net", "licdn.com", "redd.it", "redditmedia.com", "redditstatic.com",
@@ -80,10 +82,10 @@ def run_job(job_id, platform, username, year):
         job["status"], job["error"] = "error", str(e) or e.__class__.__name__
 
 
-def start_job(platform, username, year, refresh):
+def start_job(platform, username, year):
     key = PLATFORMS[platform].key(username)
     f = cache_file(platform, key, year)
-    if f.exists() and not refresh:
+    if f.exists():
         return {"status": "done", "cached": True, "result": json.loads(f.read_text())}
     with LOCK:
         for jid, j in JOBS.items():
@@ -129,7 +131,7 @@ class Handler(BaseHTTPRequestHandler):
                 f.write_bytes(fetch_bytes(CHART_JS)[0])
             return self.send(200, f.read_bytes(), "application/javascript", "max-age=86400")
         if u.path == "/api/platforms":
-            return self.send(200, [{"id": k, "label": m.META["label"], "colors": m.META["colors"], "hint": HINTS[k], "cost": COST[k]}
+            return self.send(200, [{"id": k, "label": m.META["label"], "colors": m.META["colors"], "hint": HINTS[k]}
                                    for k, m in PLATFORMS.items()])
         if u.path == "/api/recent":
             items = []
@@ -177,13 +179,13 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(400, {"error": "Pick a platform and enter a valid username."})
         if year != datetime.utcnow().year:
             return self.send(400, {"error": "Only %d wraps are available right now." % datetime.utcnow().year})
-        self.send(200, start_job(platform, username, year, bool(body.get("refresh"))))
+        self.send(200, start_job(platform, username, year))
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--port", type=int, default=8000)
-    ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument("--port", type=int, default=int(os.environ.get("PORT", 8000)))
+    ap.add_argument("--host", default=os.environ.get("HOST", "0.0.0.0" if "PORT" in os.environ else "127.0.0.1"))
     args = ap.parse_args()
     scraper.load_env()
     print("Social Wrapped running at http://%s:%d" % (args.host, args.port))

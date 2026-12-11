@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: social-wrapped
+    runtime: python
+    plan: starter
+    buildCommand: "true"
+    startCommand: python3 app.py
+    healthCheckPath: /api/platforms
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: DATA_DIR
+        value: /var/data
+      - key: SCRAPER_TOKEN
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1

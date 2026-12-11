@@ -59,7 +59,8 @@ def api(method, path, body=None):
 
 def start(actor, payload):
     run = api("POST", "/acts/%s/runs" % actor, payload)["data"]
-    report("  started %s (run %s)" % (actor, run["id"]))
+    print("  started %s (run %s)" % (actor, run["id"]))
+    report("Fetching posts...")
     return run
 
 
