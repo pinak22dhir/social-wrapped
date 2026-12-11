@@ -314,10 +314,11 @@ async function poll(id) {
   try {
     const j = await (await fetch("/api/jobs/" + id)).json();
     const secs = Math.round((Date.now() - loading.t0) / 1000);
-    $("#live").textContent = `${j.log.length ? j.log[j.log.length - 1] : "Queued..."}  (${secs}s)`;
+    const msg = j.log && j.log.length ? j.log[j.log.length - 1] : "Queued...";
+    $("#live").textContent = `${msg}  (${secs}s)`;
     if (j.status === "done") return done(j.result);
     if (j.status === "error") return fail(j.error);
-    pollT = setTimeout(() => poll(id), 2000);
+    pollT = setTimeout(() => poll(j.id || id), 2000);
   } catch (e) { fail(e.message); }
 }
 function fail(msg) { clearInterval(funT); show("vHome"); $("#err").textContent = "Couldn't build that wrap: " + msg; }
