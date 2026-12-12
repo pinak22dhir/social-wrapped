@@ -12,7 +12,7 @@ import threading
 import traceback
 import urllib.request
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -22,7 +22,7 @@ import scraper
 from platforms import HINTS, PLATFORMS
 
 ROOT = Path(__file__).resolve().parent
-DATA = Path(os.environ.get("DATA_DIR") or ROOT / "data")
+DATA = Path(os.environ.get("DATA_DIR") or ("/tmp/social-wrapped-data" if os.environ.get("VERCEL") else ROOT / "data"))
 CACHE = DATA / "cache"
 IMG_CACHE = DATA / "imgcache"
 VENDOR = DATA / "vendor"
@@ -45,13 +45,17 @@ def cache_file(platform, key, year):
     return CACHE / platform / ("%s_%d.json" % (safe, year))
 
 
-def build_wrap(platform, username, year):
-    mod = PLATFORMS[platform]
-    key = mod.key(username)
-    cfg = config()
+def platform_config(platform, cfg=None):
+    cfg = cfg if cfg is not None else config()
     pcfg = dict((cfg.get("platforms") or {}).get(platform) or {})
     pcfg["max_posts"] = cfg.get("max_posts_per_wrap", MAX_POSTS)
-    raw = mod.fetch([username], pcfg, year)
+    return cfg, pcfg
+
+
+def finalize_wrap(platform, username, year, raw, cfg=None):
+    mod = PLATFORMS[platform]
+    key = mod.key(username)
+    cfg = cfg if cfg is not None else config()
     scraper.report("Crunching the numbers...")
     data = mod.extract(raw, [username])[key]
     prof = data["profile"]
@@ -62,12 +66,19 @@ def build_wrap(platform, username, year):
     result = analyze.analyze(key, data["profile"], data["posts"], year, cfg.get("timezone_offset_hours", 0))
     result["profile"]["fullName"] = result["profile"]["fullName"] or key
     result.update(platform=platform, meta=mod.META, year=year, extra=data.get("extra", {}),
-                  generatedAt=datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"))
+                  generatedAt=datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"))
     f = cache_file(platform, key, year)
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps(result, ensure_ascii=False))
     (f.with_suffix(".raw.json")).write_text(json.dumps(raw, ensure_ascii=False))
     return result
+
+
+def build_wrap(platform, username, year):
+    mod = PLATFORMS[platform]
+    cfg, pcfg = platform_config(platform)
+    raw = mod.fetch([username], pcfg, year)
+    return finalize_wrap(platform, username, year, raw, cfg)
 
 
 def run_job(job_id, platform, username, year):
@@ -143,10 +154,10 @@ class Handler(BaseHTTPRequestHandler):
                               "pic": d["profile"].get("pic"), "label": d["meta"]["label"], "colors": d["meta"]["colors"]})
             return self.send(200, items[:24])
         if u.path.startswith("/api/jobs/"):
-            job = JOBS.get(u.path.rsplit("/", 1)[-1])
+            job = self.handle_get_job(u.path.rsplit("/", 1)[-1])
             if not job:
                 return self.send(404, {"error": "unknown job"})
-            return self.send(200, {k: job[k] for k in ("status", "log", "result", "error")})
+            return self.send(200, {k: job.get(k) for k in ("id", "status", "log", "result", "error") if k in job})
         if u.path == "/img":
             return self.image(parse_qs(u.query).get("u", [""])[0])
         self.send(404, {"error": "not found"})
@@ -165,6 +176,12 @@ class Handler(BaseHTTPRequestHandler):
             f.write_bytes(data)
         return self.send(200, f.read_bytes(), "image/jpeg", "max-age=604800")
 
+    def handle_start_wrap(self, platform, username, year):
+        return start_job(platform, username, year)
+
+    def handle_get_job(self, job_id):
+        return JOBS.get(job_id)
+
     def do_POST(self):
         if urlparse(self.path).path != "/api/wrap":
             return self.send(404, {"error": "not found"})
@@ -172,14 +189,15 @@ class Handler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
             platform = body.get("platform")
             username = (body.get("username") or "").strip().split("#")[0].split("?")[0].rstrip("/")
-            year = int(body.get("year") or datetime.utcnow().year)
+            now_year = datetime.now(timezone.utc).year
+            year = int(body.get("year") or now_year)
         except (ValueError, TypeError):
             return self.send(400, {"error": "bad request"})
         if platform not in PLATFORMS or not username or not re.fullmatch(r"[\w@./:\-]{1,120}", username):
             return self.send(400, {"error": "Pick a platform and enter a valid username."})
-        if year != datetime.utcnow().year:
-            return self.send(400, {"error": "Only %d wraps are available right now." % datetime.utcnow().year})
-        self.send(200, start_job(platform, username, year))
+        if year != now_year:
+            return self.send(400, {"error": "Only %d wraps are available right now." % now_year})
+        self.send(200, self.handle_start_wrap(platform, username, year))
 
 
 def main():

@@ -358,13 +358,14 @@ async function poll(id) {
   try {
     const j = await (await fetch("/api/jobs/" + id)).json();
     const secs = Math.round((Date.now() - loading.t0) / 1000);
-    const crunch = j.log.some(m => m.startsWith("Crunching"));
-    const counts = j.log.map(m => (m.match(/^Collected (\d+)/) || [])[1]).filter(Boolean);
-    progress(crunch ? 2 : j.log.length ? 1 : 0, counts.length ? +counts[counts.length - 1] : 0, secs,
-             !crunch && /retrying/i.test(j.log[j.log.length - 1] || ""));
+    const log = j.log || [];
+    const crunch = log.some(m => m.startsWith("Crunching"));
+    const counts = log.map(m => (m.match(/^Collected (\d+)/) || [])[1]).filter(Boolean);
+    progress(crunch ? 2 : log.length ? 1 : 0, counts.length ? +counts[counts.length - 1] : 0, secs,
+             !crunch && /retrying/i.test(log[log.length - 1] || ""));
     if (j.status === "done") return done(j.result);
     if (j.status === "error") return fail(j.error);
-    pollT = setTimeout(() => poll(id), 2000);
+    pollT = setTimeout(() => poll(j.id || id), 2000);
   } catch (e) { fail(e.message); }
 }
 function fail(msg) { clearInterval(funT); show("vHome"); $("#err").textContent = "Couldn't build that wrap: " + msg; }
