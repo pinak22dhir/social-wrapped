@@ -11,7 +11,7 @@ services:
         value: "3.12.8"
       - key: DATA_DIR
         value: /var/data
-      - key: SCRAPER_TOKEN
+      - key: APIFY_TOKEN
         sync: false
       - key: GITHUB_TOKEN
         sync: false

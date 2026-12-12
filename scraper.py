@@ -36,9 +36,9 @@ def load_env():
 
 def token():
     load_env()
-    tok = os.environ.get("SCRAPER_TOKEN")
+    tok = os.environ.get("APIFY_TOKEN") or os.environ.get("SCRAPER_TOKEN")
     if not tok:
-        raise RuntimeError("SCRAPER_TOKEN missing. Put it in .env locally or set SCRAPER_TOKEN in Vercel Environment Variables.")
+        raise RuntimeError("APIFY_TOKEN missing. Put it in .env locally or set APIFY_TOKEN in Vercel Environment Variables.")
     return tok
 
 

@@ -10,7 +10,7 @@ Platforms: Instagram, X, Snapchat, LinkedIn, Facebook, Reddit (users and subredd
 Python 3.8+ only, no pip installs.
 
 ```bash
-cp .env.example .env        # then put your scraper API token in it: SCRAPER_TOKEN=...
+cp .env.example .env        # then put your Apify API token in it: APIFY_TOKEN=...
                             # and, for GitHub, a token with no scopes: GITHUB_TOKEN=...
 python3 app.py              # http://127.0.0.1:8000  (use --port to change)
 ```
@@ -23,9 +23,9 @@ The server reads `PORT` (and binds `0.0.0.0` when it is set), and `DATA_DIR` for
 Point `DATA_DIR` at a persistent volume, otherwise saved wraps are lost on every redeploy.
 
 - **Railway**: create a project from this repo (`railway.json` sets the start command), add a volume mounted at
-  `/data`, and set the variables `DATA_DIR=/data`, `SCRAPER_TOKEN`, `GITHUB_TOKEN`.
+  `/data`, and set the variables `DATA_DIR=/data`, `APIFY_TOKEN`, `GITHUB_TOKEN`.
 - **Render**: create a Blueprint from this repo (`render.yaml`, Starter plan with a 1 GB disk at `/var/data`),
-  then fill in `SCRAPER_TOKEN` and `GITHUB_TOKEN` in the dashboard.
+  then fill in `APIFY_TOKEN` and `GITHUB_TOKEN` in the dashboard.
 
 A public deploy lets anyone start paid scraper runs on your token, so watch your scraper usage.
 
