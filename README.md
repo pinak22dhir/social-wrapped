@@ -10,10 +10,12 @@ Platforms: Instagram, X, Snapchat, LinkedIn, Facebook, Reddit (users and subredd
 Python 3.8+ only, no pip installs.
 
 ```bash
-cp .env.example .env        # then put your Apify API token in it: APIFY_TOKEN=...
+cp .env.example .env        # then put your Apify API token(s) in it: APIFY_TOKEN=... or APIFY_TOKENS=tok1,tok2,tok3
                             # and, for GitHub, a token with no scopes: GITHUB_TOKEN=...
 python3 app.py              # http://127.0.0.1:8000  (use --port to change)
 ```
+
+If an Apify token runs out of credits or hits its usage limit, the scraper automatically fails over to the next token in `APIFY_TOKENS` (or `APIFY_TOKEN_2`, `APIFY_TOKEN_3`, ...).
 
 Never commit `.env`. It is git-ignored.
 

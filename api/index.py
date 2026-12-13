@@ -91,8 +91,11 @@ class handler(app.Handler):
             if platform in DIRECT_PLATFORMS:
                 return {"status": "done", "result": app.build_wrap(platform, username, year)}
             _, pcfg = app.platform_config(platform)
-            runs = [{"k": k, "id": scraper.start(actor, payload)["id"]}
-                    for k, actor, payload in _apify_specs(platform, username, year, pcfg)]
+            runs = []
+            cur_ti = 0
+            for k, actor, payload in _apify_specs(platform, username, year, pcfg):
+                run, cur_ti = scraper.start_with_fallback(actor, payload, start_index=cur_ti)
+                runs.append({"k": k, "id": run["id"], "ti": cur_ti})
             return {"id": _encode_job({"p": platform, "u": username, "y": year, "r": runs}), "status": "running"}
         except Exception as e:
             return {"error": str(e) or e.__class__.__name__}
@@ -103,28 +106,30 @@ class handler(app.Handler):
             return None
         platform, username, year = state["p"], state["u"], state["y"]
         try:
-            statuses = [(entry, scraper.run_status(entry["id"])) for entry in state["r"]]
-            pending = [run for _, run in statuses if run["status"] in ("READY", "RUNNING")]
+            statuses = [(entry, scraper.token(entry.get("ti", 0))) for entry in state["r"]]
+            statuses = [(entry, tok, scraper.run_status(entry["id"], tok=tok)) for entry, tok in statuses]
+            pending = [run for _, _, run in statuses if run["status"] in ("READY", "RUNNING")]
             if pending:
-                total = sum(scraper.dataset_count(run["defaultDatasetId"]) for _, run in statuses)
+                total = sum(scraper.dataset_count(run["defaultDatasetId"], tok=tok) for _, tok, run in statuses)
                 return {"status": "running", "log": ["Collected %d items so far..." % total],
                         "result": None, "error": None}
-            for _, run in statuses:
+            for _, _, run in statuses:
                 if run["status"] != "SUCCEEDED":
                     return {"status": "error", "log": [], "result": None,
                             "error": "Run %s finished with status %s" % (run["id"], run["status"])}
 
-            raw = {entry["k"]: scraper.fetch_dataset(run["defaultDatasetId"]) for entry, run in statuses}
+            raw = {entry["k"]: scraper.fetch_dataset(run["defaultDatasetId"], tok=tok) for entry, tok, run in statuses}
             if platform == "twitter" and not raw.get("posts"):
-                if not state.get("fb") and "at capacity" in scraper.run_log(state["r"][0]["id"]):
+                first_tok = scraper.token(state["r"][0].get("ti", 0))
+                if not state.get("fb") and "at capacity" in scraper.run_log(state["r"][0]["id"], tok=first_tok):
                     _, pcfg = app.platform_config(platform)
                     k = twitter.key(username)
-                    fb_run = scraper.start(twitter.FALLBACK, {
+                    fb_run, fb_ti = scraper.start_with_fallback(twitter.FALLBACK, {
                         "twitterHandles": [k], "maxItems": pcfg.get("max_posts", app.MAX_POSTS),
                         "sort": "Latest", "start": "%d-01-01" % year, "end": "%d-01-01" % (year + 1),
                     })
                     next_id = _encode_job({"p": platform, "u": username, "y": year,
-                                           "r": [{"k": "posts", "id": fb_run["id"]}], "fb": True})
+                                           "r": [{"k": "posts", "id": fb_run["id"], "ti": fb_ti}], "fb": True})
                     return {"id": next_id, "status": "running",
                             "log": ["X free-plan queue is busy, retrying with backup scraper (max 10 tweets)..."],
                             "result": None, "error": None}
