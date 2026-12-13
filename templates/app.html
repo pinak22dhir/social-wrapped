@@ -103,9 +103,10 @@
   .rchip img { width:28px; height:28px; border-radius:50%; object-fit:cover; background:#222; }
   .rchip em { font-style:normal; font-size:11px; font-weight:800; padding:2px 7px; border-radius:999px; }
 
-  /* ---------- vibe check quiz ---------- */
-  .vibe-box { max-width:720px; margin:24px auto 0; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); border-radius:22px; padding:18px 20px; text-align:left; backdrop-filter:blur(10px); }
-  .vibe-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+  /* ---------- main card & vibe check ---------- */
+  .main-card { max-width:740px; margin:0 auto; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.13); border-radius:26px; padding:20px; backdrop-filter:blur(12px); box-shadow:0 24px 60px rgba(0,0,0,.35); }
+  .vibe-box { margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.1); text-align:left; }
+  .vibe-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
   .vibe-tag { font-size:11px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; color:var(--c3); }
   .vibe-prog { font-size:12px; color:var(--muted); font-weight:700; display:flex; align-items:center; gap:8px; }
   .vibe-clear { background:none; border:0; color:var(--muted); font-size:12px; cursor:pointer; text-decoration:underline; }
@@ -127,20 +128,8 @@
   .vibe-list { display:flex; flex-direction:column; gap:16px; margin-top:14px; }
   .vibe-item { background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:16px; padding:14px; }
   .vibe-item .vibe-q { font-size:15px; margin-bottom:10px; }
-  .vibe-cta { background:linear-gradient(135deg, color-mix(in srgb, var(--c1) 25%, #12121b), #12121b); border:1px dashed color-mix(in srgb, var(--c2) 55%, var(--line)); border-radius:16px; padding:15px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:14px; }
   .ad-slot { max-width:980px; margin:28px auto 0; min-height:0; }
   .ad-slot.live { padding:10px; border-radius:16px; background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.07); }
-  .seo-info { max-width:900px; margin:56px auto 0; text-align:left; border-top:1px solid var(--line); padding-top:34px; }
-  .seo-info h2 { font-size:20px; margin-bottom:10px; letter-spacing:-.4px; }
-  .seo-info p { color:var(--muted); font-size:14px; line-height:1.65; margin-bottom:14px; }
-  .seo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin:18px 0 22px; }
-  .seo-card { background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:14px; padding:14px; }
-  .seo-card h3 { font-size:14px; margin-bottom:6px; color:#fff; }
-  .seo-card p { margin:0; font-size:13px; color:var(--muted); line-height:1.5; }
-  .site-foot { margin-top:26px; padding-top:18px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); }
-  .site-foot nav { display:flex; gap:16px; flex-wrap:wrap; }
-  .site-foot a { text-decoration:none; }
-  .site-foot a:hover { color:#fff; }
 
   /* ---------- loading ---------- */
   .loading { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; gap:22px; }
@@ -312,27 +301,16 @@
     <h1 class="title r" style="--i:1">Social<br><span>Wrapped</span></h1>
     <p class="lead r" style="--i:2">Pick a platform, type any public username, and get a story-style recap of the whole year.</p>
     <div class="plats r" id="plats" style="--i:3"></div>
-    <form class="form r" id="form" style="--i:4" autocomplete="off">
-      <label class="field"><b>@</b><input id="user" placeholder="username" spellcheck="false" autocapitalize="off"></label>
-      <button class="go" type="submit">Wrap it</button>
-    </form>
-    <div class="err" id="err"></div>
-    <div class="vibe-box r" style="--i:5" id="vibeHome"></div>
+    <div class="main-card r" style="--i:4">
+      <form class="form" id="form" autocomplete="off">
+        <label class="field"><b>@</b><input id="user" placeholder="username" spellcheck="false" autocapitalize="off"></label>
+        <button class="go" type="submit">Wrap it</button>
+      </form>
+      <div class="err" id="err"></div>
+      <div class="vibe-box" id="vibeHome"></div>
+    </div>
     <div class="recent" id="recent"></div>
     <div class="ad-slot" id="adHome"></div>
-    <section class="seo-info" aria-label="About Social Wrapped">
-      <h2>Your Social Media Year in Review — Across 8 Platforms</h2>
-      <p>Social Wrapped turns any public username or profile link on Instagram, Snapchat, X (Twitter), LinkedIn, Facebook, Reddit, Hashnode, or GitHub into an animated 9:16 Story recap, a downloadable share card, and an interactive analytics dashboard—no account login required.</p>
-      <div class="seo-grid">
-        <div class="seo-card"><h3>Vibe Check &amp; Screen Time</h3><p>Add your daily scrolling time, DM habits, rabbit holes, and late-night confessions to unlock custom Story slides and badges.</p></div>
-        <div class="seo-card"><h3>Golden Hour &amp; Heatmaps</h3><p>Discover the exact day and hour your posts hit hardest, your best content format, viral factor, and posting streaks.</p></div>
-        <div class="seo-card"><h3>Instant Share Cards</h3><p>Download a high-resolution 1080×1920 Wrapped card ready to post on Instagram Stories, Snapchat, or X.</p></div>
-      </div>
-      <footer class="site-foot">
-        <span>Social Wrapped &middot; Public Social Analytics &amp; Story Recap</span>
-        <nav aria-label="Site links"><a href="/about">About</a><a href="/privacy">Privacy Policy</a><a href="/sitemap.xml">Sitemap</a><a href="/ads.txt">ads.txt</a></nav>
-      </footer>
-    </section>
   </div>
 </section>
 
@@ -647,7 +625,7 @@ function renderVibeHome() {
   const ans = getVibe(selected), q = qs[vibeIdx], picked = ans[q.id];
   const done = qs.filter(x => ans[x.id] != null).length;
   box.innerHTML = `<div class="vibe-head">
-      <span class="vibe-tag">${esc(plat ? plat.label : selected)} Vibe Check &middot; Optional</span>
+      <span class="vibe-tag">${esc(plat ? plat.label : selected)} Questions</span>
       <span class="vibe-prog">${done}/${qs.length} answered${done ? ` <button type="button" class="vibe-clear" id="vibeClr">Clear</button>` : ""}</span>
     </div>
     <div class="vibe-q">${esc(q.q)}</div>
@@ -989,15 +967,13 @@ function renderResults() {
     if (x.topCommitRepos && x.topCommitRepos.length) ins.push(["Most commits", x.topCommitRepos[0].name, `${fmt(x.topCommitRepos[0].commits)} commits.`]);
   }
   if (vb.scroll) ins.push([esc(vb.scroll.label), `~${fmt(vb.scroll.hrs)} hrs (${vb.scroll.days} days)`, esc(vb.scroll.roast)]);
-  vb.confessions.forEach(cf => ins.push([esc(cf.label), cf.answer, `${esc(M.label)} Vibe Check confession.`]));
-  const vibeCallout = vb.answered ? "" : `<div class="vibe-cta"><div><b>Unlock ${esc(M.label)} Vibe Check slides</b><p style="font-size:13px;color:var(--muted);margin-top:2px">Answer ${vb.total} quick questions (scrolling time, habits &amp; badges) to add custom Story slides.</p></div><button class="btn" id="bVibeCta">Answer ${vb.total} questions</button></div>`;
+  vb.confessions.forEach(cf => ins.push([esc(cf.label), cf.answer, `${esc(M.label)} Vibe Check.`]));
   const maxHeat = Math.max(1, ...w.heatmap.flat()), C2 = M.colors[1];
   const heat = w.days.map((d, i) => `<div class="lbl">${d}</div>` + w.heatmap[i].map((v, h) => `<div title="${d} ${h}:00 - ${v} posts" style="background:${v ? `color-mix(in srgb, ${C2} ${Math.round(25 + 75 * v / maxHeat)}%, #1d1d2c)` : "#1d1d2c"}"></div>`).join("")).join("");
   const hours = [...Array(24).keys()].map(h => h % 6 === 0 ? `<div class="lbl" style="grid-column:${h + 2}">${h}</div>` : "").join("");
   const panel = (title, id, cls = "") => `<div class="panel ${cls}"><h4>${title}</h4><div class="box"><canvas id="${id}"></canvas></div></div>`;
   $("#res").innerHTML = head + `
     <div class="kpis">${kpis.map(k => `<div class="kpi"><span>${esc(k[0])}</span><b>${k[1]}</b></div>`).join("")}</div>
-    ${vibeCallout}
     <h3 class="sec">Insights</h3><div class="insights">${ins.map(i => `<div class="insight"><span>${i[0]}</span><b>${esc(i[1])}</b><p>${i[2]}</p></div>`).join("")}</div>
     <div class="grid">
       ${panel("Monthly posts & avg engagement", "cMonthly", "wide")}
@@ -1034,7 +1010,6 @@ function renderResults() {
 function wireRes() {
   $("#bPlay").onclick = openStory;
   $("#bVibe").onclick = openVibeModal;
-  const cta = $("#bVibeCta"); if (cta) cta.onclick = openVibeModal;
   $("#bCard").onclick = downloadCard;
   $("#bNew").onclick = () => { show("vHome"); history.replaceState(null, "", "/"); };
 }
