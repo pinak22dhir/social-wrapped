@@ -13,6 +13,7 @@ import traceback
 import urllib.request
 import uuid
 from datetime import datetime, timezone
+from html import escape as html_escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -38,6 +39,119 @@ LOCK = threading.Lock()
 def config():
     f = ROOT / "config.json"
     return json.loads(f.read_text()) if f.exists() else {}
+
+
+def adsense_config(cfg=None):
+    scraper.load_env()
+    cfg = cfg if cfg is not None else config()
+    raw_client = (os.environ.get("ADSENSE_CLIENT") or cfg.get("adsense_client") or "").strip()
+    if re.fullmatch(r"pub-\d{10,20}", raw_client):
+        raw_client = "ca-" + raw_client
+    client = raw_client if re.fullmatch(r"ca-pub-\d{10,20}", raw_client) else ""
+    raw_slot = (os.environ.get("ADSENSE_SLOT") or cfg.get("adsense_slot") or "").strip()
+    slot = raw_slot if re.fullmatch(r"\d{6,20}", raw_slot) else ""
+    return client, slot
+
+
+def site_base_url(headers):
+    env_url = (os.environ.get("SITE_URL") or "").strip().rstrip("/")
+    if env_url and re.fullmatch(r"https?://[A-Za-z0-9.\-:]+", env_url):
+        return env_url
+    proto = (headers.get("X-Forwarded-Proto") or "http").split(",")[0].strip().lower()
+    if proto not in ("http", "https"):
+        proto = "http"
+    host = (headers.get("X-Forwarded-Host") or headers.get("Host") or "127.0.0.1:8000").split(",")[0].strip()
+    if not re.fullmatch(r"[A-Za-z0-9.\-:]+", host):
+        host = "127.0.0.1:8000"
+    return "%s://%s" % (proto, host)
+
+
+def render_app_html(headers):
+    base = site_base_url(headers)
+    client, slot = adsense_config()
+    seo_tags = [
+        '<link rel="canonical" href="%s/">' % html_escape(base),
+        '<meta property="og:url" content="%s/">' % html_escape(base),
+        '<meta property="og:image" content="%s/og.svg">' % html_escape(base),
+        '<meta name="twitter:image" content="%s/og.svg">' % html_escape(base),
+    ]
+    if client:
+        c_esc = html_escape(client)
+        seo_tags.append('<meta name="google-adsense-account" content="%s">' % c_esc)
+        seo_tags.append('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s" crossorigin="anonymous"></script>' % c_esc)
+    page = (ROOT / "templates" / "app.html").read_text(encoding="utf-8")
+    page = page.replace("<!--__SEO_HEAD__-->", "\n".join(seo_tags))
+    page = page.replace("/*__ADSENSE__*/null", json.dumps({"client": client, "slot": slot}))
+    return page
+
+
+def static_doc_html(headers, kind):
+    base = site_base_url(headers)
+    client, _ = adsense_config()
+    ads_tag = ('<meta name="google-adsense-account" content="%s">' % html_escape(client)) if client else ""
+    if kind == "privacy":
+        title = "Privacy Policy - Social Wrapped"
+        desc = "How Social Wrapped handles public social profile lookups, local browser Vibe Check answers, cookies, and Google AdSense."
+        body = (
+            "<h1>Privacy Policy</h1>"
+            "<p class='lead'>Last updated: %s</p>"
+            "<h2>1. Public Profile Data</h2>"
+            "<p>Social Wrapped only reads publicly visible profile and post data for the username or public link you enter. We never ask for your social media passwords or private logins.</p>"
+            "<h2>2. Vibe Check Answers &amp; Local Storage</h2>"
+            "<p>Your optional Vibe Check quiz answers (such as daily scrolling time and platform habits) are saved locally in your browser via <code>localStorage</code> to build your Story slides and badges.</p>"
+            "<h2>3. Caching &amp; Logs</h2>"
+            "<p>Generated public wraps may be cached temporarily so reopening the same wrap is instant. Standard server logs may record technical request metadata for reliability and abuse prevention.</p>"
+            "<h2>4. Advertising &amp; Cookies (Google AdSense)</h2>"
+            "<p>When Google AdSense is enabled on this site, third-party vendors including Google may use cookies or web beacons to serve ads based on your prior visits to this or other websites. "
+            "You can opt out of personalized advertising by visiting <a href='https://adssettings.google.com' target='_blank' rel='noopener'>Google Ads Settings</a>.</p>"
+            "<h2>5. Contact</h2>"
+            "<p>Questions about Social Wrapped? Open an issue on <a href='https://github.com/pinak22dhir/social-wrapped' target='_blank' rel='noopener'>GitHub</a>.</p>"
+        ) % datetime.now(timezone.utc).strftime("%B %d, %Y")
+    else:
+        title = "About - Social Wrapped"
+        desc = "Learn how Social Wrapped turns public posts and optional Vibe Check habits across 8 social platforms into an animated year-in-review story."
+        body = (
+            "<h1>About Social Wrapped</h1>"
+            "<p class='lead'>A Spotify-Wrapped-style recap for your public social media year across Instagram, X, Snapchat, LinkedIn, Facebook, Reddit, Hashnode, and GitHub.</p>"
+            "<h2>How It Works</h2>"
+            "<p>Enter any public username or profile link to generate an animated 9:16 Story recap, a downloadable share card, and an analytics dashboard showing your top posts, golden hour, posting heatmap, formats, and creator persona.</p>"
+            "<h2>Interactive Vibe Check</h2>"
+            "<p>Because public feeds do not show private habits like daily scrolling time, DMs, or saved drafts, our optional Vibe Check lets you answer 4–5 quick questions per platform to unlock extra Story slides and badges.</p>"
+            "<h2>Supported Platforms</h2>"
+            "<p>Instagram, X (Twitter), Snapchat, LinkedIn, Facebook Pages, Reddit (users &amp; subreddits), Hashnode, and GitHub.</p>"
+        )
+    return (
+        "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>"
+        "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+        "<title>%s</title><meta name='description' content='%s'>"
+        "<link rel='canonical' href='%s/%s'>%s"
+        "<style>body{margin:0;background:#07070c;color:#f6f6fa;font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65}"
+        "main{max-width:760px;margin:0 auto;padding:48px 22px 72px}a{color:#fa7e1e}"
+        "h1{font-size:clamp(34px,6vw,52px);letter-spacing:-1.5px;margin:0 0 10px}"
+        "h2{font-size:20px;margin:28px 0 8px;color:#fff}p{color:#c9c9da}.lead{font-size:17px;color:#9a9ab0}"
+        ".back{display:inline-block;margin-bottom:24px;padding:8px 16px;border-radius:999px;border:1px solid #24243a;color:#fff;text-decoration:none;font-weight:700;font-size:14px}"
+        "footer{margin-top:44px;padding-top:20px;border-top:1px solid #24243a;font-size:13px;color:#9a9ab0;display:flex;gap:16px;flex-wrap:wrap}</style>"
+        "</head><body><main><a class='back' href='/'>&larr; Back to Social Wrapped</a>%s"
+        "<footer><a href='/'>Home</a><a href='/about'>About</a><a href='/privacy'>Privacy Policy</a><a href='/sitemap.xml'>Sitemap</a></footer>"
+        "</main></body></html>"
+    ) % (html_escape(title), html_escape(desc), html_escape(base), html_escape(kind), ads_tag, body)
+
+
+OG_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">'
+    '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+    '<stop offset="0%" stop-color="#962fbf"/><stop offset="50%" stop-color="#d62976"/><stop offset="100%" stop-color="#fa7e1e"/>'
+    '</linearGradient></defs>'
+    '<rect width="1200" height="630" fill="#07070c"/>'
+    '<circle cx="180" cy="120" r="260" fill="#962fbf" opacity="0.28"/>'
+    '<circle cx="1040" cy="540" r="280" fill="#fa7e1e" opacity="0.24"/>'
+    '<rect x="70" y="70" width="1060" height="490" rx="36" fill="#13131d" stroke="#2a2a42" stroke-width="2"/>'
+    '<text x="130" y="165" fill="#fa7e1e" font-family="Inter,Segoe UI,sans-serif" font-size="24" font-weight="800" letter-spacing="4">YOUR YEAR, WRAPPED</text>'
+    '<text x="130" y="295" fill="url(#g)" font-family="Inter,Segoe UI,sans-serif" font-size="96" font-weight="900">Social Wrapped</text>'
+    '<text x="130" y="370" fill="#d0d0e4" font-family="Inter,Segoe UI,sans-serif" font-size="32" font-weight="600">Animated Stories, Vibe Check &amp; Analytics for 8 Social Platforms</text>'
+    '<text x="130" y="475" fill="#9a9ab0" font-family="Inter,Segoe UI,sans-serif" font-size="24" font-weight="700">Instagram  ·  Snapchat  ·  X  ·  LinkedIn  ·  Reddit  ·  Facebook  ·  GitHub  ·  Hashnode</text>'
+    '</svg>'
+)
 
 
 def cache_file(platform, key, year):
@@ -134,7 +248,28 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path)
         if u.path in ("/", "/index.html"):
-            return self.send(200, (ROOT / "templates" / "app.html").read_bytes(), "text/html; charset=utf-8")
+            return self.send(200, render_app_html(self.headers), "text/html; charset=utf-8")
+        if u.path == "/robots.txt":
+            base = site_base_url(self.headers)
+            txt = "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /img\nSitemap: %s/sitemap.xml\n" % base
+            return self.send(200, txt, "text/plain; charset=utf-8", "max-age=3600")
+        if u.path == "/sitemap.xml":
+            base = html_escape(site_base_url(self.headers))
+            urls = "".join("<url><loc>%s%s</loc><changefreq>weekly</changefreq></url>" % (base, p) for p in ("/", "/about", "/privacy"))
+            xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>' % urls
+            return self.send(200, xml, "application/xml; charset=utf-8", "max-age=3600")
+        if u.path == "/ads.txt":
+            client, _ = adsense_config()
+            if client:
+                pub = client.replace("ca-", "", 1)
+                txt = "google.com, %s, DIRECT, f08c47fec0942fa0\n" % pub
+            else:
+                txt = "# Configure ADSENSE_CLIENT=ca-pub-XXXXXXXXXXXXXXXX to activate ads.txt\n"
+            return self.send(200, txt, "text/plain; charset=utf-8", "max-age=3600")
+        if u.path == "/og.svg":
+            return self.send(200, OG_SVG, "image/svg+xml; charset=utf-8", "max-age=86400")
+        if u.path in ("/privacy", "/about"):
+            return self.send(200, static_doc_html(self.headers, u.path.lstrip("/")), "text/html; charset=utf-8")
         if u.path == "/vendor/chart.js":
             f = VENDOR / "chart.umd.min.js"
             if not f.exists():

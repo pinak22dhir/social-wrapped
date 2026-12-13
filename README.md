@@ -29,6 +29,15 @@ Point `DATA_DIR` at a persistent volume, otherwise saved wraps are lost on every
 
 A public deploy lets anyone start paid scraper runs on your token, so watch your scraper usage.
 
+## SEO & Google AdSense
+
+Social Wrapped serves `/robots.txt`, `/sitemap.xml`, `/ads.txt`, `/og.svg`, `/about`, and `/privacy` out of the box, plus Open Graph, Twitter Card, and `WebApplication` / `FAQPage` JSON-LD metadata.
+
+To enable Google AdSense (Auto Ads, `/ads.txt`, and responsive display slots):
+- Set `ADSENSE_CLIENT=ca-pub-XXXXXXXXXXXXXXXX` in `.env` or Vercel Environment Variables.
+- Optionally set `ADSENSE_SLOT=1234567890` to activate the responsive ad units on the home and results views.
+- Optionally set `SITE_URL=https://your-domain.vercel.app` for explicit canonical/sitemap URLs.
+
 ## How data is fetched
 
 | Platform | Source | Notes |
