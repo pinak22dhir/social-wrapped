@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Social Wrapped — Year in Review for Instagram, Snapchat, X, GitHub &amp; More</title>
-<meta name="description" content="Get a Spotify-Wrapped-style yearly recap for any public Instagram, Snapchat, X, LinkedIn, Facebook, Reddit, Hashnode, or GitHub account—plus interactive scrolling-time Vibe Check slides and analytics.">
+<meta name="description" content="Get a Spotify-Wrapped-style yearly recap for any public Instagram, Snapchat, X, LinkedIn, Facebook, Reddit, Hashnode, or GitHub account—animated Story slides, shareable card, and analytics dashboard.">
 <meta name="keywords" content="social wrapped, instagram wrapped, snapchat wrapped, twitter wrapped, x wrapped, github wrapped, linkedin wrapped, reddit wrapped, social media year in review">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#07070c">
@@ -12,10 +12,10 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Social Wrapped">
 <meta property="og:title" content="Social Wrapped — Your Social Media Year in Review">
-<meta property="og:description" content="Turn any public profile on Instagram, Snapchat, X, LinkedIn, Reddit, Facebook, Hashnode, or GitHub into an animated Story recap with Vibe Check badges.">
+<meta property="og:description" content="Turn any public profile on Instagram, Snapchat, X, LinkedIn, Reddit, Facebook, Hashnode, or GitHub into an animated Story recap and analytics dashboard.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Social Wrapped — Your Social Media Year in Review">
-<meta name="twitter:description" content="Animated Story recap, scrolling-time Vibe Check, shareable card, and analytics dashboard for 8 social platforms.">
+<meta name="twitter:description" content="Animated Story recap, shareable card, and analytics dashboard for 8 social platforms.">
 <!--__SEO_HEAD__-->
 <script type="application/ld+json">
 {
@@ -40,12 +40,7 @@
         {
           "@type": "Question",
           "name": "Do I need to log into my social media accounts?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. Social Wrapped only analyzes publicly visible posts and profile data, plus your optional browser-only Vibe Check quiz answers." }
-        },
-        {
-          "@type": "Question",
-          "name": "How does the Vibe Check scrolling time quiz work?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Answer 4 to 5 quick optional questions about your daily scrolling time, DMs, drafts, and late-night habits to unlock personalized Story slides and persona badges." }
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Social Wrapped only analyzes publicly visible posts and profile data from the username or profile link you enter." }
         }
       ]
     }
@@ -103,31 +98,6 @@
   .rchip img { width:28px; height:28px; border-radius:50%; object-fit:cover; background:#222; }
   .rchip em { font-style:normal; font-size:11px; font-weight:800; padding:2px 7px; border-radius:999px; }
 
-  /* ---------- main card & vibe check ---------- */
-  .main-card { max-width:740px; margin:0 auto; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.13); border-radius:26px; padding:20px; backdrop-filter:blur(12px); box-shadow:0 24px 60px rgba(0,0,0,.35); }
-  .vibe-box { margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.1); text-align:left; }
-  .vibe-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
-  .vibe-tag { font-size:11px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; color:var(--c3); }
-  .vibe-prog { font-size:12px; color:var(--muted); font-weight:700; display:flex; align-items:center; gap:8px; }
-  .vibe-clear { background:none; border:0; color:var(--muted); font-size:12px; cursor:pointer; text-decoration:underline; }
-  .vibe-q { font-size:17px; font-weight:800; line-height:1.35; margin-bottom:12px; color:#fff; }
-  .vibe-opts { display:flex; flex-wrap:wrap; gap:8px; }
-  .vibe-opt { border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.06); color:#e8e8f4; border-radius:999px; padding:9px 14px; font-size:13px; font-weight:700; cursor:pointer; transition:transform .15s, background .15s, border-color .15s; }
-  .vibe-opt:hover { transform:translateY(-1px); border-color:rgba(255,255,255,.38); }
-  .vibe-opt.on { background:linear-gradient(90deg,var(--c1),var(--c2)); border-color:transparent; color:#fff; box-shadow:0 6px 18px color-mix(in srgb, var(--c2) 35%, transparent); }
-  .vibe-foot { display:flex; align-items:center; justify-content:space-between; margin-top:14px; gap:10px; }
-  .vibe-dots { display:flex; gap:6px; align-items:center; }
-  .vibe-dot { width:8px; height:8px; border-radius:999px; border:0; background:rgba(255,255,255,.22); cursor:pointer; padding:0; transition:width .2s, background .2s; }
-  .vibe-dot.answered { background:var(--c3); }
-  .vibe-dot.cur { width:22px; background:#fff; }
-  .vibe-nav { display:flex; gap:6px; }
-  .vibe-nav button { border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.05); color:#fff; border-radius:999px; padding:5px 12px; font-size:12px; font-weight:700; cursor:pointer; }
-  .vibe-modal { position:fixed; inset:0; z-index:60; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(4,4,8,.82); backdrop-filter:blur(14px); }
-  .vibe-modal.on { display:flex; }
-  .vibe-sheet { width:min(640px, 100%); max-height:90vh; overflow:auto; background:var(--card); border:1px solid var(--line); border-radius:24px; padding:22px; }
-  .vibe-list { display:flex; flex-direction:column; gap:16px; margin-top:14px; }
-  .vibe-item { background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:16px; padding:14px; }
-  .vibe-item .vibe-q { font-size:15px; margin-bottom:10px; }
   .ad-slot { max-width:980px; margin:28px auto 0; min-height:0; }
   .ad-slot.live { padding:10px; border-radius:16px; background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.07); }
 
@@ -301,14 +271,11 @@
     <h1 class="title r" style="--i:1">Social<br><span>Wrapped</span></h1>
     <p class="lead r" style="--i:2">Pick a platform, type any public username, and get a story-style recap of the whole year.</p>
     <div class="plats r" id="plats" style="--i:3"></div>
-    <div class="main-card r" style="--i:4">
-      <form class="form" id="form" autocomplete="off">
-        <label class="field"><b>@</b><input id="user" placeholder="username" spellcheck="false" autocapitalize="off"></label>
-        <button class="go" type="submit">Wrap it</button>
-      </form>
-      <div class="err" id="err"></div>
-      <div class="vibe-box" id="vibeHome"></div>
-    </div>
+    <form class="form r" id="form" style="--i:4" autocomplete="off">
+      <label class="field"><b>@</b><input id="user" placeholder="username" spellcheck="false" autocapitalize="off"></label>
+      <button class="go" type="submit">Wrap it</button>
+    </form>
+    <div class="err" id="err"></div>
     <div class="recent" id="recent"></div>
     <div class="ad-slot" id="adHome"></div>
   </div>
@@ -343,10 +310,6 @@
   <div class="hint">Tap right for next, left for back. Hold to pause. Esc to close.</div>
 </div>
 
-<div class="vibe-modal" id="vibeModal">
-  <div class="vibe-sheet" id="vibeSheet"></div>
-</div>
-
 <script>
 const ADSENSE = /*__ADSENSE__*/null;
 const $ = s => document.querySelector(s);
@@ -370,327 +333,6 @@ const FLOAT_ICONS = [
   "M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z",
   "M7 4l13 8-13 8z"];
 
-const VIBE_QS = {
-  instagram: [
-    { id:"scroll", label:"Daily scroll time", q:"How long do you scroll Instagram on a normal day?", opts:[
-      { l:"< 30 min", hrs:120, badge:"Mindful Scroller", roast:"You actually touch grass. Respect." },
-      { l:"30–60 min", hrs:275, badge:"Casual Scroller", roast:"Just enough Reels to stay in the loop." },
-      { l:"1–2 hrs", hrs:548, badge:"Reels Enthusiast", roast:"Your thumb logged serious mileage this year." },
-      { l:"2–4 hrs", hrs:1095, badge:"Reels Zombie", roast:"You lived inside the Explore page." },
-      { l:"4+ hrs (send help)", hrs:1640, badge:"Terminally IG", roast:"That's basically a part-time job in Reels." }
-    ]},
-    { id:"dms", label:"DM language", q:"How do you talk to your closest friends on IG?", opts:[
-      { l:"20 Reels/day, 0 words", badge:"Reel Telepathy" },
-      { l:"3-min voice notes", badge:"Podcast Bestie" },
-      { l:"Story reactions only", badge:"Emoji Responder" },
-      { l:"Left on delivered for weeks", badge:"Ghost Responder" }
-    ]},
-    { id:"niche", label:"Algorithm trap", q:"Which Reels rabbit hole trapped you most?", opts:[
-      { l:"Brainrot & Memes", badge:"Meme Sommelier" },
-      { l:"Food & Cooking", badge:"Midnight Chef" },
-      { l:"Fitness / Glow-up", badge:"Gym Arc" },
-      { l:"Travel / Aesthetics", badge:"Wanderlust" },
-      { l:"Pop Drama", badge:"Tea Collector" }
-    ]},
-    { id:"stash", label:"Saved & drafts", q:"How many saved posts & drafts are sitting untouched?", opts:[
-      { l:"< 10", badge:"Minimalist" },
-      { l:"10–50", badge:"Idea Collector" },
-      { l:"50–200", badge:"Secret Museum" },
-      { l:"200+ (never revisiting)", badge:"Digital Hoarder" }
-    ]},
-    { id:"midnight", label:"After midnight", q:"What are you really doing on IG after midnight?", opts:[
-      { l:"Reels coma", badge:"2 AM Scroller" },
-      { l:"Lurking Stories", badge:"Silent Watcher" },
-      { l:"Checking who viewed mine", badge:"Audience Analyst" },
-      { l:"Almost liking a 2021 photo", badge:"Danger Zone" }
-    ]}
-  ],
-  snapchat: [
-    { id:"streak", label:"Longest streak", q:"What's your longest Snap Streak (blank ceiling pics count)?", opts:[
-      { l:"No streaks", badge:"Streak Free" },
-      { l:"< 30 days", badge:"Starter Spark" },
-      { l:"30–180 days", badge:"Ceiling Pic Pro" },
-      { l:"180–365 days", badge:"Streak Guardian" },
-      { l:"1,000+ days", badge:"Married to the Flame" }
-    ]},
-    { id:"opens", label:"Daily Snap opens", q:"How many times a day do you open Snapchat?", opts:[
-      { l:"1–3x", hrs:90, badge:"Light Snapper", roast:"Short visits, zero chaos." },
-      { l:"5–15x", hrs:240, badge:"Daily Snapper", roast:"Checked in all day long." },
-      { l:"20–50x", hrs:520, badge:"Thumb Reflex", roast:"Opening Snap became pure muscle memory." },
-      { l:"Lives under my thumb", hrs:900, badge:"Snap Royalty", roast:"Notifications didn't even finish ringing." }
-    ]},
-    { id:"map", label:"Snap Map mode", q:"What's your Snap Map setting?", opts:[
-      { l:"Ghost Mode 24/7", badge:"Ghost Mode Ninja" },
-      { l:"Best friends only", badge:"Inner Circle" },
-      { l:"Visible to everyone", badge:"Open Book" },
-      { l:"Checking locations at 1 AM", badge:"Map Detective" }
-    ]},
-    { id:"chat", label:"Chat evidence", q:"Save everything in chat or half-swipe ninja?", opts:[
-      { l:"Save every chaotic chat", badge:"Receipt Keeper" },
-      { l:"Screenshot risk-taker", badge:"Bold Move" },
-      { l:"Zero evidence", badge:"Vanish Mode" },
-      { l:"Half-swipe master", badge:"Half-Swipe Ninja" }
-    ]},
-    { id:"memories", label:"Flashback reaction", q:"When '1 Year Ago Today' pops up in Memories?", opts:[
-      { l:"Cringe immediately", badge:"Character Growth" },
-      { l:"Nostalgic tears", badge:"Time Traveler" },
-      { l:"Why did I look like that", badge:"Glow-Up Survivor" },
-      { l:"Instant repost", badge:"Throwback Fan" }
-    ]}
-  ],
-  twitter: [
-    { id:"scroll", label:"For You scroll time", q:"How long do you doomscroll the 'For You' tab each day?", opts:[
-      { l:"< 15 min", hrs:75, badge:"Quick Headline Reader", roast:"Got the news and got out." },
-      { l:"30–60 min", hrs:275, badge:"Timeline Regular", roast:"Watched plenty of main characters rise and fall." },
-      { l:"1–3 hrs", hrs:730, badge:"Timeline Resident", roast:"You never missed a single discourse." },
-      { l:"Terminally online", hrs:1460, badge:"Main Character Watcher", roast:"You knew every meme 48 hours early." }
-    ]},
-    { id:"style", label:"Real X habit", q:"What's your real X personality?", opts:[
-      { l:"Silent lurker", badge:"Timeline Ghost" },
-      { l:"Bookmark 50 threads, read 0", badge:"Bookmark Hoarder" },
-      { l:"Quote-tweet commentator", badge:"QT Sniper" },
-      { l:"3 AM hot-take machine", badge:"Midnight Poster" }
-    ]},
-    { id:"drafts", label:"Deleted drafts", q:"How many spicy drafts did you type, stare at, and delete?", opts:[
-      { l:"0", badge:"Filterless" },
-      { l:"1–10", badge:"Self-Edited" },
-      { l:"10–50", badge:"Peacekeeper" },
-      { l:"50+ (saved my career)", badge:"Draft Graveyard" }
-    ]},
-    { id:"corner", label:"Timeline corner", q:"Which timeline corner pulled you in hardest?", opts:[
-      { l:"Tech / AI", badge:"AI Timeline" },
-      { l:"Sports", badge:"Live-Tweet Fan" },
-      { l:"Pop Culture / Stan X", badge:"Stan Historian" },
-      { l:"News & Chaos", badge:"Breaking News" },
-      { l:"Memes & Shitposts", badge:"Meme Archivist" }
-    ]}
-  ],
-  linkedin: [
-    { id:"reason", label:"Real reason", q:"Be honest—why did you open LinkedIn this year?", opts:[
-      { l:"Bored scrolling", badge:"Corporate Scroller" },
-      { l:"Quietly job hunting", badge:"Stealth Seeker" },
-      { l:"Checking ex-coworkers", badge:"Career Detective" },
-      { l:"Thrilled to announce...", badge:"Milestone Poster" }
-    ]},
-    { id:"scroll", label:"Cringe tolerance", q:"How long can you scroll the feed before cringing?", opts:[
-      { l:"< 2 min", hrs:12, badge:"Speed Runner", roast:"In, check DMs, immediately out." },
-      { l:"5–10 min", hrs:45, badge:"Polite Networker", roast:"Just enough hustle quotes for one day." },
-      { l:"20+ min", hrs:150, badge:"Feed Survivor", roast:"You read every 'Here's what B2B taught me' post." },
-      { l:"Actually enjoy it", hrs:260, badge:"LinkedIn Believer", roast:"Unironically inspired by Monday motivation." }
-    ]},
-    { id:"connect", label:"Accepting invites", q:"Who gets accepted into your network?", opts:[
-      { l:"Only people I know", badge:"Strict Gatekeeper" },
-      { l:"Same industry", badge:"Industry Builder" },
-      { l:"Literally everyone", badge:"Open Networker" },
-      { l:"Haven't checked in months", badge:"Inbox Ignorer" }
-    ]},
-    { id:"story", label:"Line-break style", q:"Ever written a dramatic 1-sentence-per-line post?", opts:[
-      { l:"Never", badge:"Zero Fluff" },
-      { l:"Thought about it", badge:"Tempted" },
-      { l:"Yes, with 3 line breaks", badge:"Hook Master" },
-      { l:"Guilty of the selfie post", badge:"Bold Storyteller" }
-    ]}
-  ],
-  reddit: [
-    { id:"hole", label:"Rabbit hole depth", q:"You Google one question and click Reddit—how long do you stay?", opts:[
-      { l:"5 min", hrs:45, badge:"Answer Grabber", roast:"Solved the bug and closed the tab." },
-      { l:"30 min", hrs:180, badge:"Thread Wanderer", roast:"Came for a fix, stayed for the comments." },
-      { l:"2 hours deep", hrs:600, badge:"Rabbit Hole Diver", roast:"17 nested replies later, you forgot the original query." },
-      { l:"Wait, what year is it?", hrs:1100, badge:"Lore Master", roast:"You know every subreddit inside joke." }
-    ]},
-    { id:"role", label:"Reddit role", q:"What's your real Reddit persona?", opts:[
-      { l:"100% silent lurker", badge:"Shadow Reader" },
-      { l:"Upvote & vanish", badge:"Silent Supporter" },
-      { l:"Comment debater", badge:"Thread Gladiator" },
-      { l:"5-paragraph essay writer", badge:"Essayist" }
-    ]},
-    { id:"saved", label:"Saved graveyard", q:"How many 'useful' posts did you Save and never open?", opts:[
-      { l:"0", badge:"Clean Slate" },
-      { l:"1–20", badge:"Selective Saver" },
-      { l:"20–100", badge:"Bookmark Vault" },
-      { l:"Hundreds", badge:"Infinite Archive" }
-    ]},
-    { id:"midnight", label:"Midnight search", q:"Most common reason you're on Reddit at midnight?", opts:[
-      { l:"Debugging / Tech", badge:"Midnight Debugger" },
-      { l:"AITA / Storytime drama", badge:"Drama Reader" },
-      { l:"Gaming / Hobbies", badge:"Lore Hunter" },
-      { l:"Random rabbit hole", badge:"Curiosity Spiral" }
-    ]}
-  ],
-  facebook: [
-    { id:"why", label:"Why you open FB", q:"What's the main reason you still open Facebook?", opts:[
-      { l:"Marketplace deals", badge:"Marketplace Gremlin" },
-      { l:"Family & relatives", badge:"Family Connector" },
-      { l:"Birthday reminders", badge:"Calendar Saver" },
-      { l:"Opened by muscle memory", badge:"Habit Tapper" }
-    ]},
-    { id:"scroll", label:"Marketplace & Reels", q:"How much time do you lose on Marketplace or FB Reels?", opts:[
-      { l:"Once a month", hrs:10, badge:"Rare Visitor", roast:"Barely touched the blue app." },
-      { l:"< 5 min/day", hrs:30, badge:"Quick Check-In", roast:"Checked birthdays and bounced." },
-      { l:"15–30 min/day", hrs:140, badge:"Deal Browser", roast:"Window-shopping vintage couches at midnight." },
-      { l:"1+ hr (Marketplace addict)", hrs:420, badge:"Is This Still Available?", roast:"You messaged 40 sellers this year." }
-    ]},
-    { id:"memories", label:"2014 Memories", q:"When 'Memories from 2014' pops up, what do you do?", opts:[
-      { l:"Delete immediately", badge:"History Eraser" },
-      { l:"Switch to Only Me", badge:"Vault Protector" },
-      { l:"Laugh & share", badge:"Nostalgia King" },
-      { l:"Pretend it wasn't me", badge:"Witness Protection" }
-    ]},
-    { id:"groups", label:"Silent groups", q:"How many random local or meme groups are you silently inside?", opts:[
-      { l:"< 5", badge:"Selective" },
-      { l:"5–20", badge:"Neighborhood Lurker" },
-      { l:"20–50", badge:"Group Collector" },
-      { l:"50+", badge:"Every HOA & Meme Group" }
-    ]}
-  ],
-  github: [
-    { id:"hours", label:"Peak coding hours", q:"When do your real commits (and bugs) actually happen?", opts:[
-      { l:"9–5 workday", hrs:1800, badge:"Clockwork Dev", roast:"Clean boundaries. Ship at 5, log off." },
-      { l:"11 PM – 3 AM", hrs:1200, badge:"Midnight Committer", roast:"Powered by silence, dark mode, and caffeine." },
-      { l:"Weekend sprint", hrs:750, badge:"Weekend Builder", roast:"Side projects don't build themselves." },
-      { l:"10 min before deadline", hrs:500, badge:"Adrenaline Shipper", roast:"Nothing compiles faster than panic." }
-    ]},
-    { id:"stars", label:"Starred repos", q:"How many repos did you Star 'for later' and never clone?", opts:[
-      { l:"< 10", badge:"Focused Builder" },
-      { l:"10–50", badge:"Toolkit Curator" },
-      { l:"50–200", badge:"Repo Collector" },
-      { l:"200+ (digital museum)", badge:"Star Hoarder" }
-    ]},
-    { id:"abandoned", label:"Side projects", q:"How many `project-final-v2` repos did you start and abandon?", opts:[
-      { l:"0", badge:"Finisher" },
-      { l:"1–3", badge:"Idea Tester" },
-      { l:"4–10", badge:"Prototype Machine" },
-      { l:"Don't check private repos", badge:"Graveyard Keeper" }
-    ]},
-    { id:"commits", label:"Commit messages", q:"Your honest commit message style?", opts:[
-      { l:"Conventional commits", badge:"Docs Enjoyer" },
-      { l:"\"fix\"", badge:"Minimalist Dev" },
-      { l:"\"wip please work\"", badge:"Prayer Driven" },
-      { l:"\"asdfghjkl\"", badge:"Chaos Committer" }
-    ]}
-  ],
-  hashnode: [
-    { id:"ratio", label:"Reader vs writer", q:"What's your reader-to-writer ratio on Hashnode?", opts:[
-      { l:"Read 20x more than write", badge:"Dev Reader" },
-      { l:"Balanced", badge:"Community Builder" },
-      { l:"Mostly publish my own", badge:"Tech Author" },
-      { l:"5 drafts, 1 published", badge:"Perfectionist" }
-    ]},
-    { id:"read", label:"Reading style", q:"How do you actually read dev articles?", opts:[
-      { l:"Scroll straight to code", hrs:45, badge:"Code-Block Speedrunner", roast:"Ctrl+C, Ctrl+V, thank you author." },
-      { l:"2–5 min skim", hrs:90, badge:"Efficient Skimmer", roast:"Headings, snippet, shipped." },
-      { l:"Read every word", hrs:180, badge:"Deep Reader", roast:"Actually read the intro and conclusion." },
-      { l:"Open 10 tabs, finish 2", hrs:120, badge:"Tab Hoarder", roast:"Your browser RAM cried this year." }
-    ]},
-    { id:"drafts", label:"Blog drafts", q:"How many half-written blog drafts are waiting for 'free time'?", opts:[
-      { l:"0", badge:"Zero Backlog" },
-      { l:"1–3", badge:"Upcoming Author" },
-      { l:"4–10", badge:"Draft Collector" },
-      { l:"10+", badge:"Someday Publisher" }
-    ]},
-    { id:"fuel", label:"Topic fuel", q:"What sent you to Hashnode most this year?", opts:[
-      { l:"Fixing a weird error", badge:"Bug Slayer" },
-      { l:"Learning a new stack", badge:"Stack Explorer" },
-      { l:"AI / DevTools", badge:"Future Builder" },
-      { l:"Interview prep", badge:"Grind Mode" }
-    ]}
-  ]
-};
-let vibeIdx = 0;
-const vibeKey = (p, u) => u ? `sw_vibe_${p}_${u.toLowerCase()}` : `sw_vibe_${p}`;
-function getVibe(p, u) {
-  try {
-    const raw = (u && localStorage.getItem(vibeKey(p, u))) || localStorage.getItem(vibeKey(p));
-    return raw ? JSON.parse(raw) : {};
-  } catch (e) { return {}; }
-}
-function saveVibe(p, ans, u) {
-  try {
-    localStorage.setItem(vibeKey(p), JSON.stringify(ans));
-    if (u) localStorage.setItem(vibeKey(p, u), JSON.stringify(ans));
-  } catch (e) {}
-}
-function syncVibeToUser(p, u) {
-  const draft = getVibe(p);
-  if (Object.keys(draft).length && u) {
-    const existing = getVibe(p, u);
-    saveVibe(p, { ...draft, ...existing }, u);
-  }
-}
-function renderVibeHome() {
-  const box = $("#vibeHome"), qs = VIBE_QS[selected] || [];
-  if (!box || !qs.length) { if (box) box.innerHTML = ""; return; }
-  if (vibeIdx >= qs.length) vibeIdx = 0;
-  const plat = PLATS.find(x => x.id === selected);
-  const ans = getVibe(selected), q = qs[vibeIdx], picked = ans[q.id];
-  const done = qs.filter(x => ans[x.id] != null).length;
-  box.innerHTML = `<div class="vibe-head">
-      <span class="vibe-tag">${esc(plat ? plat.label : selected)} Questions</span>
-      <span class="vibe-prog">${done}/${qs.length} answered${done ? ` <button type="button" class="vibe-clear" id="vibeClr">Clear</button>` : ""}</span>
-    </div>
-    <div class="vibe-q">${esc(q.q)}</div>
-    <div class="vibe-opts">${q.opts.map((o, i) => `<button type="button" class="vibe-opt ${picked === i ? "on" : ""}" data-qi="${i}">${esc(o.l)}</button>`).join("")}</div>
-    <div class="vibe-foot">
-      <div class="vibe-dots">${qs.map((x, i) => `<button type="button" class="vibe-dot ${ans[x.id] != null ? "answered" : ""} ${i === vibeIdx ? "cur" : ""}" data-di="${i}" aria-label="Question ${i + 1}"></button>`).join("")}</div>
-      <div class="vibe-nav"><button type="button" id="vibePrev">&lsaquo; Prev</button><button type="button" id="vibeNext">Next &rsaquo;</button></div>
-    </div>`;
-  box.querySelectorAll(".vibe-opt").forEach(b => b.onclick = () => {
-    const cur = getVibe(selected);
-    cur[q.id] = +b.dataset.qi;
-    saveVibe(selected, cur);
-    const nextUnanswered = qs.findIndex((x, i) => i > vibeIdx && cur[x.id] == null);
-    if (nextUnanswered !== -1) vibeIdx = nextUnanswered;
-    else if (vibeIdx < qs.length - 1) vibeIdx++;
-    renderVibeHome();
-  });
-  box.querySelectorAll(".vibe-dot").forEach(d => d.onclick = () => { vibeIdx = +d.dataset.di; renderVibeHome(); });
-  $("#vibePrev").onclick = () => { vibeIdx = (vibeIdx - 1 + qs.length) % qs.length; renderVibeHome(); };
-  $("#vibeNext").onclick = () => { vibeIdx = (vibeIdx + 1) % qs.length; renderVibeHome(); };
-  const clr = $("#vibeClr");
-  if (clr) clr.onclick = () => { saveVibe(selected, {}); vibeIdx = 0; renderVibeHome(); };
-}
-function vibeSummary(p, u) {
-  const qs = VIBE_QS[p] || [], ans = getVibe(p, u);
-  let scroll = null;
-  const confessions = [], badges = [];
-  qs.forEach(q => {
-    const oi = ans[q.id];
-    if (oi == null || !q.opts[oi]) return;
-    const o = q.opts[oi];
-    if (o.badge) badges.push(o.badge);
-    if (o.hrs && !scroll) scroll = { label:q.label, answer:o.l, hrs:o.hrs, days:Math.max(1, Math.round(o.hrs / 24)), roast:o.roast || "" };
-    else confessions.push({ label:q.label, answer:o.l });
-  });
-  return { total:qs.length, answered:qs.filter(q => ans[q.id] != null).length, scroll, confessions, badges };
-}
-function openVibeModal() {
-  if (!W) return;
-  const p = W.platform, u = W.username, qs = VIBE_QS[p] || [];
-  const renderSheet = () => {
-    const ans = getVibe(p, u), done = qs.filter(q => ans[q.id] != null).length;
-    $("#vibeSheet").innerHTML = `<div class="vibe-head">
-        <div><span class="vibe-tag">${esc(W.meta.label)} Vibe Check</span><h3 style="margin-top:4px;font-size:22px">Answer ${qs.length} quick questions (${done}/${qs.length})</h3></div>
-        <button class="btn ghost" id="vibeDone">Done</button>
-      </div>
-      <div class="vibe-list">${qs.map(q => `<div class="vibe-item"><div class="vibe-q">${esc(q.q)}</div>
-        <div class="vibe-opts">${q.opts.map((o, i) => `<button type="button" class="vibe-opt ${ans[q.id] === i ? "on" : ""}" data-qid="${q.id}" data-oi="${i}">${esc(o.l)}</button>`).join("")}</div></div>`).join("")}
-      </div>
-      <div class="vibe-head" style="margin-top:18px;margin-bottom:0">
-        <button class="btn ghost" id="vibeReset">Reset answers</button>
-        <button class="btn" id="vibePlay">Save &amp; Play Story</button>
-      </div>`;
-    $("#vibeSheet").querySelectorAll(".vibe-opt").forEach(b => b.onclick = () => {
-      const cur = getVibe(p, u); cur[b.dataset.qid] = +b.dataset.oi; saveVibe(p, cur, u); renderSheet();
-    });
-    $("#vibeDone").onclick = () => { $("#vibeModal").classList.remove("on"); renderResults(); };
-    $("#vibeReset").onclick = () => { saveVibe(p, {}, u); renderSheet(); };
-    $("#vibePlay").onclick = () => { $("#vibeModal").classList.remove("on"); renderResults(); openStory(); };
-  };
-  renderSheet();
-  $("#vibeModal").classList.add("on");
-}
-$("#vibeModal").onclick = e => { if (e.target.id === "vibeModal") { $("#vibeModal").classList.remove("on"); renderResults(); } };
-
 let PLATS = [], selected = "instagram", W = null, charts = [], pollT = null, funT = null;
 
 function show(id) { document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === id)); window.scrollTo(0, 0); }
@@ -709,13 +351,11 @@ async function init() {
 }
 function pick(id) {
   selected = id;
-  vibeIdx = 0;
   const p = PLATS.find(x => x.id === id);
   if (!p) return;
   theme(p.colors);
   document.querySelectorAll(".plat").forEach(b => b.classList.toggle("sel", b.dataset.id === id));
   $("#user").placeholder = p.hint;
-  renderVibeHome();
 }
 async function loadRecent() {
   const items = await (await fetch("/api/recent")).json();
@@ -731,7 +371,6 @@ async function go(year = new Date().getFullYear()) {
   $("#err").textContent = "";
   if (!username) { $("#err").textContent = "Type a username first."; $("#user").focus(); return; }
   const body = { platform:selected, username, year };
-  syncVibeToUser(selected, username);
   location.hash = `#/${selected}/${encodeURIComponent(username)}/${body.year}`;
   loading();
   try {
@@ -786,15 +425,10 @@ const D = (i) => `<div class="deco ${decos[i % decos.length]}"></div>`;
 function postVisual(x) { return x.image ? `<img class="postimg pop" style="--i:1" src="${esc(px(x.image))}" alt="">` : `<div class="textcard pop" style="--i:1">${esc(x.caption)}</div>`; }
 
 function buildSlides(w) {
-  const pr = w.profile, M = w.meta, S = [], u = esc(handle(w.username)), vb = vibeSummary(w.platform, w.username);
+  const pr = w.profile, M = w.meta, S = [], u = esc(handle(w.username));
   const add = (th, html, o = {}) => S.push({ th, html: D(S.length) + html, ...o });
   add("th1", `<img class="avatar" src="${esc(px(pr.pic))}" alt=""><h3 class="r" style="--i:1">${esc(M.label)} &middot; ${w.year}</h3><h1 class="r" style="--i:2">Hey ${u},<br>your year is wrapped.</h1><p class="r" style="--i:3">${pr.followers ? `${fmt(pr.followers)} ${esc(M.followers)} watched it happen. ` : ""}Let's see how it went.</p>`);
-  if (w.empty) {
-    if (vb.scroll) add("th4", `<h3 class="r">${esc(vb.scroll.label)}</h3><div class="mega r glow" style="--i:1">~<span class="count" data-to="${vb.scroll.days}">0</span></div><p class="r" style="--i:2">full days (~<b>${fmt(vb.scroll.hrs)}</b> hours) on ${esc(M.label)} this year.</p><p class="r" style="--i:3">${esc(vb.scroll.roast)}</p>`);
-    if (vb.confessions.length) add("th5", `<h3 class="r">Behind the screen</h3><div class="stats3">${vb.confessions.slice(0, 4).map((c, i) => `<div class="stat r" style="--i:${i + 1}"><span>${esc(c.label)}</span><b style="font-size:18px;text-align:right">${esc(c.answer)}</b></div>`).join("")}</div>`);
-    add("th6", `<h1 class="r">Quiet year.</h1><p class="r" style="--i:1">No public posts found for ${w.year}. Sometimes the best content is living offline.</p>${finale(w)}`, { final:true });
-    return S;
-  }
+  if (w.empty) { add("th6", `<h1 class="r">Quiet year.</h1><p class="r" style="--i:1">No public posts found for ${w.year}. Sometimes the best content is living offline.</p>${finale(w)}`, { final:true }); return S; }
   const t = w.totals;
   add("th2", `<h3 class="r">In ${w.year} you posted</h3><div class="mega r" style="--i:1"><span class="count" data-to="${t.posts}">0</span></div><p class="r" style="--i:2">times. One every <b>${t.everyNDays}</b> days, across <b>${w.streak.activeDays}</b> different days.</p>`);
   const rows = [[t.likes, M.likes], [t.comments, M.comments]].concat(M.shares && t.shares ? [[t.shares, M.shares]] : [], t.saves ? [[t.saves, "bookmarks"]] : []);
@@ -824,10 +458,7 @@ function buildSlides(w) {
   if (t.readMinutes) add("th2", `<h3 class="r">You published</h3><div class="mega r" style="--i:1"><span class="count" data-to="${t.readMinutes}">0</span></div><p class="r" style="--i:2">minutes of reading, about <b>${t.avgReadMinutes}</b> per article.</p>`);
   const mmax = Math.max(1, ...w.monthly.posts), peak = w.monthly.posts.indexOf(mmax);
   add("th1", `<h3 class="r">Your year in posts</h3><div class="months r" style="--i:1">${w.monthly.posts.map((v, i) => `<div class="${i === peak ? "peak" : ""}" style="--i:${i};--h:${Math.max(2, v / mmax * 100)}%"><small>${MONTHS[i][0]}</small></div>`).join("")}</div><p class="r" style="--i:3;margin-top:26px">Peak month: <b>${esc(w.busiestMonth.name)}</b> (${w.busiestMonth.count} posts). Longest streak: <b>${w.streak.longest}</b> day${w.streak.longest > 1 ? "s" : ""}. Longest break: <b>${w.streak.longestGapDays}</b> days.</p>`);
-  if (vb.scroll) add("th4", `<h3 class="r">${esc(vb.scroll.label)}</h3><div class="mega r glow" style="--i:1">~<span class="count" data-to="${vb.scroll.days}">0</span></div><p class="r" style="--i:2">full days (~<b>${fmt(vb.scroll.hrs)}</b> hours) on ${esc(M.label)} in ${w.year}.</p><p class="r" style="--i:3">${esc(vb.scroll.roast)}</p>`);
-  if (vb.confessions.length) add("th5", `<h3 class="r">Behind the public feed</h3><div class="stats3">${vb.confessions.slice(0, 4).map((c, i) => `<div class="stat r" style="--i:${i + 1}"><span>${esc(c.label)}</span><b style="font-size:17px;text-align:right">${esc(c.answer)}</b></div>`).join("")}</div>`);
-  const allBadges = [...new Set(w.badges.concat(vb.badges))];
-  add("th6", `<h3 class="r">Your ${w.year} persona is...</h3><h1 class="pop glow" style="--i:4;font-size:clamp(40px,6.5vh,58px)">${esc(w.persona.title)}</h1><p class="r" style="--i:6">${esc(w.persona.desc)}</p><div class="badges">${allBadges.map((b, i) => `<span class="badge r" style="--i:${i + 7}">${esc(b)}</span>`).join("")}</div>`, { confetti:true, dur:8500 });
+  add("th6", `<h3 class="r">Your ${w.year} persona is...</h3><h1 class="pop glow" style="--i:4;font-size:clamp(40px,6.5vh,58px)">${esc(w.persona.title)}</h1><p class="r" style="--i:6">${esc(w.persona.desc)}</p><div class="badges">${w.badges.map((b, i) => `<span class="badge r" style="--i:${i + 7}">${esc(b)}</span>`).join("")}</div>`, { confetti:true, dur:8500 });
   S.push({ th:"th1", html:D(S.length) + finale(w), final:true });
   return S;
 }
@@ -938,8 +569,7 @@ function renderResults() {
   const w = W, M = w.meta, pr = w.profile, t = w.totals || {};
   charts.forEach(c => c.destroy()); charts = [];
   const head = `<div class="reshead"><img src="${esc(px(pr.pic))}" alt=""><div><h2>${esc(pr.fullName)}</h2><small><a href="${esc(pr.url)}" target="_blank" rel="noopener">${esc(handle(w.username))}</a> &middot; ${esc(M.label)} &middot; ${w.year}</small></div>
-    <div class="btns"><button class="btn" id="bPlay">Play story</button><button class="btn ghost" id="bVibe">Vibe Check</button><button class="btn ghost" id="bCard">Download card</button><button class="btn ghost" id="bNew">New wrap</button></div></div>`;
-  const vb = vibeSummary(w.platform, w.username);
+    <div class="btns"><button class="btn" id="bPlay">Play story</button><button class="btn ghost" id="bCard">Download card</button><button class="btn ghost" id="bNew">New wrap</button></div></div>`;
   if (w.empty) { $("#res").innerHTML = head + `<div class="empty">No public ${w.year} posts found for ${esc(handle(w.username))}.</div>`; return wireRes(); }
   const f = pr.followers;
   const kpis = [["Posts in " + w.year, t.posts], ["Total " + M.likes, fmt(t.likes)], ["Total " + M.comments, fmt(t.comments)]]
@@ -966,8 +596,6 @@ function renderResults() {
     if (x.busiestDay && x.busiestDay.count) ins.push(["Busiest day", x.busiestDay.date, `${fmt(x.busiestDay.count)} contributions in one day.`]);
     if (x.topCommitRepos && x.topCommitRepos.length) ins.push(["Most commits", x.topCommitRepos[0].name, `${fmt(x.topCommitRepos[0].commits)} commits.`]);
   }
-  if (vb.scroll) ins.push([esc(vb.scroll.label), `~${fmt(vb.scroll.hrs)} hrs (${vb.scroll.days} days)`, esc(vb.scroll.roast)]);
-  vb.confessions.forEach(cf => ins.push([esc(cf.label), cf.answer, `${esc(M.label)} Vibe Check.`]));
   const maxHeat = Math.max(1, ...w.heatmap.flat()), C2 = M.colors[1];
   const heat = w.days.map((d, i) => `<div class="lbl">${d}</div>` + w.heatmap[i].map((v, h) => `<div title="${d} ${h}:00 - ${v} posts" style="background:${v ? `color-mix(in srgb, ${C2} ${Math.round(25 + 75 * v / maxHeat)}%, #1d1d2c)` : "#1d1d2c"}"></div>`).join("")).join("");
   const hours = [...Array(24).keys()].map(h => h % 6 === 0 ? `<div class="lbl" style="grid-column:${h + 2}">${h}</div>` : "").join("");
@@ -1009,7 +637,6 @@ function renderResults() {
 }
 function wireRes() {
   $("#bPlay").onclick = openStory;
-  $("#bVibe").onclick = openVibeModal;
   $("#bCard").onclick = downloadCard;
   $("#bNew").onclick = () => { show("vHome"); history.replaceState(null, "", "/"); };
 }

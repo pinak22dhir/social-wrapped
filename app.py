@@ -91,32 +91,28 @@ def static_doc_html(headers, kind):
     ads_tag = ('<meta name="google-adsense-account" content="%s">' % html_escape(client)) if client else ""
     if kind == "privacy":
         title = "Privacy Policy - Social Wrapped"
-        desc = "How Social Wrapped handles public social profile lookups, local browser Vibe Check answers, cookies, and Google AdSense."
+        desc = "How Social Wrapped handles public social profile lookups, caching, cookies, and Google AdSense."
         body = (
             "<h1>Privacy Policy</h1>"
             "<p class='lead'>Last updated: %s</p>"
             "<h2>1. Public Profile Data</h2>"
             "<p>Social Wrapped only reads publicly visible profile and post data for the username or public link you enter. We never ask for your social media passwords or private logins.</p>"
-            "<h2>2. Vibe Check Answers &amp; Local Storage</h2>"
-            "<p>Your optional Vibe Check quiz answers (such as daily scrolling time and platform habits) are saved locally in your browser via <code>localStorage</code> to build your Story slides and badges.</p>"
-            "<h2>3. Caching &amp; Logs</h2>"
+            "<h2>2. Caching &amp; Logs</h2>"
             "<p>Generated public wraps may be cached temporarily so reopening the same wrap is instant. Standard server logs may record technical request metadata for reliability and abuse prevention.</p>"
-            "<h2>4. Advertising &amp; Cookies (Google AdSense)</h2>"
+            "<h2>3. Advertising &amp; Cookies (Google AdSense)</h2>"
             "<p>When Google AdSense is enabled on this site, third-party vendors including Google may use cookies or web beacons to serve ads based on your prior visits to this or other websites. "
             "You can opt out of personalized advertising by visiting <a href='https://adssettings.google.com' target='_blank' rel='noopener'>Google Ads Settings</a>.</p>"
-            "<h2>5. Contact</h2>"
+            "<h2>4. Contact</h2>"
             "<p>Questions about Social Wrapped? Open an issue on <a href='https://github.com/pinak22dhir/social-wrapped' target='_blank' rel='noopener'>GitHub</a>.</p>"
         ) % datetime.now(timezone.utc).strftime("%B %d, %Y")
     else:
         title = "About - Social Wrapped"
-        desc = "Learn how Social Wrapped turns public posts and optional Vibe Check habits across 8 social platforms into an animated year-in-review story."
+        desc = "Learn how Social Wrapped turns public posts across 8 social platforms into an animated year-in-review story."
         body = (
             "<h1>About Social Wrapped</h1>"
             "<p class='lead'>A Spotify-Wrapped-style recap for your public social media year across Instagram, X, Snapchat, LinkedIn, Facebook, Reddit, Hashnode, and GitHub.</p>"
             "<h2>How It Works</h2>"
             "<p>Enter any public username or profile link to generate an animated 9:16 Story recap, a downloadable share card, and an analytics dashboard showing your top posts, golden hour, posting heatmap, formats, and creator persona.</p>"
-            "<h2>Interactive Vibe Check</h2>"
-            "<p>Because public feeds do not show private habits like daily scrolling time, DMs, or saved drafts, our optional Vibe Check lets you answer 4–5 quick questions per platform to unlock extra Story slides and badges.</p>"
             "<h2>Supported Platforms</h2>"
             "<p>Instagram, X (Twitter), Snapchat, LinkedIn, Facebook Pages, Reddit (users &amp; subreddits), Hashnode, and GitHub.</p>"
         )
@@ -148,7 +144,7 @@ OG_SVG = (
     '<rect x="70" y="70" width="1060" height="490" rx="36" fill="#13131d" stroke="#2a2a42" stroke-width="2"/>'
     '<text x="130" y="165" fill="#fa7e1e" font-family="Inter,Segoe UI,sans-serif" font-size="24" font-weight="800" letter-spacing="4">YOUR YEAR, WRAPPED</text>'
     '<text x="130" y="295" fill="url(#g)" font-family="Inter,Segoe UI,sans-serif" font-size="96" font-weight="900">Social Wrapped</text>'
-    '<text x="130" y="370" fill="#d0d0e4" font-family="Inter,Segoe UI,sans-serif" font-size="32" font-weight="600">Animated Stories, Vibe Check &amp; Analytics for 8 Social Platforms</text>'
+    '<text x="130" y="370" fill="#d0d0e4" font-family="Inter,Segoe UI,sans-serif" font-size="32" font-weight="600">Animated Stories, Share Cards &amp; Analytics for 8 Social Platforms</text>'
     '<text x="130" y="475" fill="#9a9ab0" font-family="Inter,Segoe UI,sans-serif" font-size="24" font-weight="700">Instagram  ·  Snapchat  ·  X  ·  LinkedIn  ·  Reddit  ·  Facebook  ·  GitHub  ·  Hashnode</text>'
     '</svg>'
 )
