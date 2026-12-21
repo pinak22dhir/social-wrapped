@@ -90,13 +90,6 @@
   .go::after { content:""; position:absolute; top:0; left:-60%; width:40%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent); transform:skewX(-20deg); animation:sweep 2.8s ease-in-out infinite; }
   @keyframes sweep { 0%,60% { left:-60%; } 100% { left:130%; } }
   .err { color:#ff6b81; font-weight:700; margin-top:12px; min-height:20px; }
-  .recent { margin-top:44px; }
-  .recent h4 { color:var(--muted); font-size:13px; letter-spacing:2px; text-transform:uppercase; margin-bottom:12px; }
-  .chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
-  .rchip { display:flex; align-items:center; gap:8px; padding:6px 14px 6px 6px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.04); cursor:pointer; color:#fff; font-size:14px; transition:transform .2s; }
-  .rchip:hover { transform:translateY(-2px); }
-  .rchip img { width:28px; height:28px; border-radius:50%; object-fit:cover; background:#222; }
-  .rchip em { font-style:normal; font-size:11px; font-weight:800; padding:2px 7px; border-radius:999px; }
 
   .ad-slot { max-width:980px; margin:28px auto 0; min-height:0; }
   .ad-slot.live { padding:10px; border-radius:16px; background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.07); }
@@ -276,7 +269,6 @@
       <button class="go" type="submit">Wrap it</button>
     </form>
     <div class="err" id="err"></div>
-    <div class="recent" id="recent"></div>
     <div class="ad-slot" id="adHome"></div>
   </div>
 </section>
@@ -345,7 +337,6 @@ async function init() {
   $("#plats").innerHTML = PLATS.map(p => `<button type="button" class="plat" data-id="${p.id}" style="background:linear-gradient(140deg,${p.colors[0]},${p.colors[1]} 60%,${p.colors[2]});color:${light(p.colors[0]) ? "#111" : "#fff"}"><i>${ICON[p.id] || p.label[0]}</i>${esc(p.label)}</button>`).join("");
   document.querySelectorAll(".plat").forEach(b => b.onclick = () => pick(b.dataset.id));
   pick(selected);
-  loadRecent();
   const m = location.hash.match(/^#\/(\w+)\/([^/]+)\/(\d{4})$/);
   if (m) { pick(m[1]); $("#user").value = decodeURIComponent(m[2]); go(+m[3]); }
 }
@@ -356,12 +347,6 @@ function pick(id) {
   theme(p.colors);
   document.querySelectorAll(".plat").forEach(b => b.classList.toggle("sel", b.dataset.id === id));
   $("#user").placeholder = p.hint;
-}
-async function loadRecent() {
-  const items = await (await fetch("/api/recent")).json();
-  $("#recent").innerHTML = items.length ? `<h4>Saved wraps (instant)</h4><div class="chips">${items.map(r =>
-    `<button class="rchip" data-p="${r.platform}" data-u="${esc(r.username)}" data-y="${r.year}"><img src="${esc(px(r.pic))}" alt=""><em style="background:${r.colors[0]};color:${light(r.colors[0]) ? "#111" : "#fff"}">${esc(r.label)}</em>${esc(handle(r.username))} &middot; ${r.year}</button>`).join("")}</div>` : "";
-  document.querySelectorAll(".rchip").forEach(b => b.onclick = () => { pick(b.dataset.p); $("#user").value = b.dataset.u; go(+b.dataset.y); });
 }
 $("#form").onsubmit = e => { e.preventDefault(); go(); };
 $("#cancel").onclick = () => { clearTimeout(pollT); clearInterval(funT); show("vHome"); };
@@ -417,7 +402,7 @@ async function poll(id) {
   } catch (e) { fail(e.message); }
 }
 function fail(msg) { clearInterval(funT); show("vHome"); $("#err").textContent = "Couldn't build that wrap: " + msg; }
-function done(w) { clearInterval(funT); W = w; theme(w.meta.colors); renderResults(); show("vRes"); openStory(); loadRecent(); }
+function done(w) { clearInterval(funT); W = w; theme(w.meta.colors); renderResults(); show("vRes"); openStory(); }
 
 /* ---------------- slides ---------------- */
 const decos = ["circle", "ring", "star", "wave"];
