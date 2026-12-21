@@ -11,9 +11,9 @@ if str(ROOT) not in sys.path:
 
 import app  # noqa: E402
 import scraper  # noqa: E402
-from platforms import PLATFORMS, facebook, linkedin, reddit, twitter  # noqa: E402
+from platforms import PLATFORMS, facebook, linkedin, reddit, snapchat, twitter  # noqa: E402
 
-DIRECT_PLATFORMS = {"github", "hashnode", "snapchat"}
+DIRECT_PLATFORMS = {"github", "hashnode"}
 
 
 def _encode_job(data):
@@ -71,11 +71,12 @@ def _apify_specs(platform, username, year, pcfg):
             "postedAfter": "%d-01-01" % year, "postedBefore": "%d-01-01" % (year + 1),
         })]
     if platform == "twitter":
-        window = "since:%d-01-01_00:00:00_UTC until:%d-01-01_00:00:00_UTC" % (year, year + 1)
         return [("posts", twitter.ACTOR, {
-            "twitterContent": "from:%s %s" % (k, window),
-            "maxItems": max_posts, "queryType": "Latest",
+            "twitterHandles": [k], "maxItems": max_posts,
+            "sort": "Latest", "start": "%d-01-01" % year, "end": "%d-01-01" % (year + 1),
         })]
+    if platform == "snapchat":
+        return [("items", snapchat.ACTOR, snapchat.apify_payload([k], pcfg))]
     raise ValueError("Unsupported platform: %s" % platform)
 
 
@@ -119,23 +120,6 @@ class handler(app.Handler):
                             "error": "Run %s finished with status %s" % (run["id"], run["status"])}
 
             raw = {entry["k"]: scraper.fetch_dataset(run["defaultDatasetId"], tok=tok) for entry, tok, run in statuses}
-            if platform == "twitter" and not raw.get("posts"):
-                first_tok = scraper.token(state["r"][0].get("ti", 0))
-                if not state.get("fb") and "at capacity" in scraper.run_log(state["r"][0]["id"], tok=first_tok):
-                    _, pcfg = app.platform_config(platform)
-                    k = twitter.key(username)
-                    fb_run, fb_ti = scraper.start_with_fallback(twitter.FALLBACK, {
-                        "twitterHandles": [k], "maxItems": pcfg.get("max_posts", app.MAX_POSTS),
-                        "sort": "Latest", "start": "%d-01-01" % year, "end": "%d-01-01" % (year + 1),
-                    })
-                    next_id = _encode_job({"p": platform, "u": username, "y": year,
-                                           "r": [{"k": "posts", "id": fb_run["id"], "ti": fb_ti}], "fb": True})
-                    return {"id": next_id, "status": "running",
-                            "log": ["X free-plan queue is busy, retrying with backup scraper (max 10 tweets)..."],
-                            "result": None, "error": None}
-                if state.get("fb"):
-                    return {"status": "error", "log": [], "result": None,
-                            "error": "X's free-plan scraper queue is full right now. Try again in a few minutes."}
             if platform == "linkedin":
                 raw.setdefault("profiles", [])
 
