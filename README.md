@@ -3,7 +3,7 @@
 A Spotify-Wrapped-style recap for public social media accounts. Type a username (or paste a profile link),
 and get an animated story of this year, a shareable image card and a charts dashboard.
 
-Platforms: Instagram, X, Snapchat, LinkedIn, Facebook, Reddit (users and subreddits), Hashnode, GitHub.
+Platforms: Instagram, X, Snapchat, LinkedIn, Facebook, Reddit (users and subreddits), GitHub.
 
 ## Setup
 
@@ -49,8 +49,7 @@ To enable Google AdSense (Auto Ads, `/ads.txt`, and responsive display slots):
 | LinkedIn | `harvestapi` profile + posts (paid) | Use the full profile URL; `?utm_...` share links are fine |
 | Facebook | `facebook-pages-scraper` + `facebook-posts-scraper` (paid) | Pages only, ~$0.005/post |
 | Reddit | `automation-lab/reddit-scraper` (paid) | `u/name` or `r/name`; subreddits use the year's top posts |
-| Snapchat | Public profile page (free) | Snapchat only exposes the ~12 most recent Spotlights |
-| Hashnode | Public GraphQL API (free) | API currently errors after the first page of 20 posts |
+| Snapchat | Public profile page / `memo23~snapchat-scraper` | Snapchat only exposes recent public Spotlights/stories |
 | GitHub | Official GraphQL API (free, needs `GITHUB_TOKEN`) | "Posts" are the year's PRs, issues and new repos; commits, reviews and streaks come from the contribution calendar |
 
 Each wrap fetches all public posts from the chosen year, capped at 3,000 (`max_posts_per_wrap` in `config.json`).

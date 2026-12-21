@@ -30,7 +30,7 @@ VENDOR = DATA / "vendor"
 CHART_JS = "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
 IMG_HOSTS = ("cdninstagram.com", "fbcdn.net", "licdn.com", "redd.it", "redditmedia.com", "redditstatic.com",
-             "hashnode.com", "twimg.com", "sc-cdn.net", "snapchat.com", "githubusercontent.com", "githubassets.com")
+             "twimg.com", "sc-cdn.net", "snapchat.com", "githubusercontent.com", "githubassets.com")
 MAX_POSTS = 3000  # safety cap per wrap so a huge account can't run up a big scraping bill
 JOBS = {}
 LOCK = threading.Lock()
@@ -110,11 +110,11 @@ def static_doc_html(headers, kind):
         desc = "Learn how Social Wrapped turns public posts across 8 social platforms into an animated year-in-review story."
         body = (
             "<h1>About Social Wrapped</h1>"
-            "<p class='lead'>A Spotify-Wrapped-style recap for your public social media year across Instagram, X, Snapchat, LinkedIn, Facebook, Reddit, Hashnode, and GitHub.</p>"
+            "<p class='lead'>A Spotify-Wrapped-style recap for your public social media year across Instagram, X, Snapchat, LinkedIn, Facebook, Reddit, and GitHub.</p>"
             "<h2>How It Works</h2>"
             "<p>Enter any public username or profile link to generate an animated 9:16 Story recap, a downloadable share card, and an analytics dashboard showing your top posts, golden hour, posting heatmap, formats, and creator persona.</p>"
             "<h2>Supported Platforms</h2>"
-            "<p>Instagram, X (Twitter), Snapchat, LinkedIn, Facebook Pages, Reddit (users &amp; subreddits), Hashnode, and GitHub.</p>"
+            "<p>Instagram, X (Twitter), Snapchat, LinkedIn, Facebook Pages, Reddit (users &amp; subreddits), and GitHub.</p>"
         )
     return (
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>"
@@ -144,8 +144,8 @@ OG_SVG = (
     '<rect x="70" y="70" width="1060" height="490" rx="36" fill="#13131d" stroke="#2a2a42" stroke-width="2"/>'
     '<text x="130" y="165" fill="#fa7e1e" font-family="Inter,Segoe UI,sans-serif" font-size="24" font-weight="800" letter-spacing="4">YOUR YEAR, WRAPPED</text>'
     '<text x="130" y="295" fill="url(#g)" font-family="Inter,Segoe UI,sans-serif" font-size="96" font-weight="900">Social Wrapped</text>'
-    '<text x="130" y="370" fill="#d0d0e4" font-family="Inter,Segoe UI,sans-serif" font-size="32" font-weight="600">Animated Stories, Share Cards &amp; Analytics for 8 Social Platforms</text>'
-    '<text x="130" y="475" fill="#9a9ab0" font-family="Inter,Segoe UI,sans-serif" font-size="24" font-weight="700">Instagram  ·  Snapchat  ·  X  ·  LinkedIn  ·  Reddit  ·  Facebook  ·  GitHub  ·  Hashnode</text>'
+    '<text x="130" y="370" fill="#d0d0e4" font-family="Inter,Segoe UI,sans-serif" font-size="32" font-weight="600">Animated Stories, Share Cards &amp; Analytics for 7 Social Platforms</text>'
+    '<text x="130" y="475" fill="#9a9ab0" font-family="Inter,Segoe UI,sans-serif" font-size="24" font-weight="700">Instagram  ·  Snapchat  ·  X  ·  LinkedIn  ·  Reddit  ·  Facebook  ·  GitHub</text>'
     '</svg>'
 )
 

@@ -28,7 +28,7 @@ def iso(value):
         return None
 
 
-DOMAIN_RE = re.compile(r"^([a-z0-9-]+\.)*(instagram|linkedin|facebook|fb|x|twitter|reddit|snapchat|hashnode)\.(com|me)$", re.I)
+DOMAIN_RE = re.compile(r"^([a-z0-9-]+\.)*(instagram|linkedin|facebook|fb|x|twitter|reddit|snapchat)\.(com|me)$", re.I)
 
 
 def url_parts(value):

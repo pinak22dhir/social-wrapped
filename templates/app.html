@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Social Wrapped — Year in Review for Instagram, Snapchat, X, GitHub &amp; More</title>
-<meta name="description" content="Get a Spotify-Wrapped-style yearly recap for any public Instagram, Snapchat, X, LinkedIn, Facebook, Reddit, Hashnode, or GitHub account—animated Story slides, shareable card, and analytics dashboard.">
+<meta name="description" content="Get a Spotify-Wrapped-style yearly recap for any public Instagram, Snapchat, X, LinkedIn, Facebook, Reddit, or GitHub account—animated Story slides, shareable card, and analytics dashboard.">
 <meta name="keywords" content="social wrapped, instagram wrapped, snapchat wrapped, twitter wrapped, x wrapped, github wrapped, linkedin wrapped, reddit wrapped, social media year in review">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#07070c">
@@ -12,10 +12,10 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Social Wrapped">
 <meta property="og:title" content="Social Wrapped — Your Social Media Year in Review">
-<meta property="og:description" content="Turn any public profile on Instagram, Snapchat, X, LinkedIn, Reddit, Facebook, Hashnode, or GitHub into an animated Story recap and analytics dashboard.">
+<meta property="og:description" content="Turn any public profile on Instagram, Snapchat, X, LinkedIn, Reddit, Facebook, or GitHub into an animated Story recap and analytics dashboard.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Social Wrapped — Your Social Media Year in Review">
-<meta name="twitter:description" content="Animated Story recap, shareable card, and analytics dashboard for 8 social platforms.">
+<meta name="twitter:description" content="Animated Story recap, shareable card, and analytics dashboard for 7 social platforms.">
 <!--__SEO_HEAD__-->
 <script type="application/ld+json">
 {
@@ -26,7 +26,7 @@
       "name": "Social Wrapped",
       "applicationCategory": "SocialNetworkingApplication",
       "operatingSystem": "Web",
-      "description": "Create a Spotify-Wrapped-style animated year-in-review story, shareable card, and analytics dashboard for public Instagram, Snapchat, X, LinkedIn, Facebook, Reddit, Hashnode, and GitHub accounts.",
+      "description": "Create a Spotify-Wrapped-style animated year-in-review story, shareable card, and analytics dashboard for public Instagram, Snapchat, X, LinkedIn, Facebook, Reddit, and GitHub accounts.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
     },
     {
@@ -35,7 +35,7 @@
         {
           "@type": "Question",
           "name": "Which social platforms does Social Wrapped support?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Social Wrapped supports Instagram, X (Twitter), Snapchat, LinkedIn, Facebook Pages, Reddit (users and subreddits), Hashnode, and GitHub." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Social Wrapped supports Instagram, X (Twitter), Snapchat, LinkedIn, Facebook Pages, Reddit (users and subreddits), and GitHub." }
         },
         {
           "@type": "Question",
@@ -317,7 +317,7 @@ const px = u => !u ? PLACEHOLDER : u.startsWith("http") ? "/img?u=" + encodeURIC
 document.addEventListener("error", e => { const t = e.target; if (t.tagName === "IMG" && t.src !== PLACEHOLDER) t.src = PLACEHOLDER; }, true);
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const DAYNAMES = { Mon:"Monday", Tue:"Tuesday", Wed:"Wednesday", Thu:"Thursday", Fri:"Friday", Sat:"Saturday", Sun:"Sunday" };
-const ICON = { instagram:"IG", twitter:"X", snapchat:"SC", linkedin:"in", facebook:"f", reddit:"r/", hashnode:"#", github:"GH" };
+const ICON = { instagram:"IG", twitter:"X", snapchat:"SC", linkedin:"in", facebook:"f", reddit:"r/", github:"GH" };
 const FUN = ["Counting every like...", "Finding your golden hour...", "Ranking your posts...", "Measuring the hype...", "Asking the algorithm nicely...", "Picking your persona...", "Polishing the confetti..."];
 const FLOAT_ICONS = [
   "M12 21s-7.5-4.6-10-9.3C.4 8.4 2.3 4 6.4 4c2.3 0 3.9 1.3 5.6 3.3C13.7 5.3 15.3 4 17.6 4c4.1 0 6 4.4 4.4 7.7C19.5 16.4 12 21 12 21z",

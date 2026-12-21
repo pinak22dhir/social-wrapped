@@ -1,10 +1,10 @@
-from platforms import facebook, github, hashnode, instagram, linkedin, reddit, snapchat, twitter
+from platforms import facebook, github, instagram, linkedin, reddit, snapchat, twitter
 
 PLATFORMS = {"instagram": instagram, "twitter": twitter, "snapchat": snapchat, "linkedin": linkedin,
-             "facebook": facebook, "reddit": reddit, "hashnode": hashnode, "github": github}
+             "facebook": facebook, "reddit": reddit, "github": github}
 
 HINTS = {
     "instagram": "nasa", "twitter": "NASA", "snapchat": "kyliejenner", "linkedin": "satyanadella or company/microsoft",
-    "facebook": "NASA", "reddit": "u/spez or r/dataisbeautiful", "hashnode": "sandeep",
+    "facebook": "NASA", "reddit": "u/spez or r/dataisbeautiful",
     "github": "torvalds",
 }

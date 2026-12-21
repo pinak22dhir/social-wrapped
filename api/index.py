@@ -13,7 +13,7 @@ import app  # noqa: E402
 import scraper  # noqa: E402
 from platforms import PLATFORMS, facebook, linkedin, reddit, snapchat, twitter  # noqa: E402
 
-DIRECT_PLATFORMS = {"github", "hashnode"}
+DIRECT_PLATFORMS = {"github"}
 
 
 def _encode_job(data):
